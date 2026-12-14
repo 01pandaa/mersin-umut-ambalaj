@@ -145,6 +145,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 .kullanim li{background:var(--zemin-2);border:1px solid var(--cizgi);font-size:.78rem;font-weight:600;color:var(--metin-2);padding:4px 10px;border-radius:999px}
 .kart-btn{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:auto;padding-top:6px}
 
+/* Üretim örnekleri galerisi */
+.galeri{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.galeri .gorsel{aspect-ratio:3/4;border-radius:var(--r);box-shadow:var(--golge);border:1px solid var(--cizgi)}
+.galeri .gorsel.tasarim{background:#fff}
+.galeri .gorsel.tasarim::before{display:none}
+.galeri .gorsel.tasarim img{object-fit:contain;padding:14px 14px 44px}
+.galeri .gorsel:hover img{transform:scale(1.04)}
+.galeri-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;background:#fff;border:1px solid var(--cizgi);border-radius:var(--r);padding:20px 24px;box-shadow:var(--golge)}
+.galeri-alt strong{display:block;font-size:1.1rem;font-weight:800}
+.galeri-alt span{color:var(--metin-2);font-size:.95rem}
+
 /* Numune & teslimat */
 .adimlar{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:adim}
 .adim{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:26px 22px;counter-increment:adim}
@@ -240,6 +251,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (max-width:960px){
   .hero .kap{grid-template-columns:1fr;gap:48px;padding-block:48px 72px}
   .urunler{grid-template-columns:repeat(2,1fr)}
+  .galeri{grid-template-columns:repeat(3,1fr)}
   .adimlar{grid-template-columns:repeat(2,1fr)}
   .bolge,.neden,.iletisim{grid-template-columns:1fr}
   .form{position:static}
@@ -262,6 +274,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   .ust-wa{padding:0;width:40px;height:40px}
   .urunler,.adimlar,.alanlar,.alt .kap{grid-template-columns:1fr}
   .hero-btn .btn{width:100%}
+  .galeri{grid-template-columns:repeat(2,1fr);gap:10px}
+  .galeri-alt .btn{width:100%}
   .kolaj{grid-template-rows:160px 120px 110px;gap:10px}
   .ilet-btn{grid-template-columns:1fr}
   .sabit{right:12px;bottom:12px}
@@ -348,10 +362,10 @@ ul,ol{margin:0;padding:0;list-style:none}
     </div>
 
     <div class="kolaj" aria-label="Ürün vitrini">
-      <figure class="gorsel g1"><img data-gorsel="hero1" alt="Mağaza için renkli alışveriş poşetleri ve çantaları" loading="eager"><figcaption>Mağaza Poşetleri</figcaption></figure>
+      <figure class="gorsel g1"><img data-gorsel="hero1" alt="Üretimimizden firma logosu baskılı atlet poşetler" loading="eager"><figcaption>Baskılı Poşet</figcaption></figure>
       <figure class="gorsel g2"><img data-gorsel="hero2" alt="Ham bez çanta" loading="eager"><figcaption>Bez Çanta</figcaption></figure>
       <figure class="gorsel g3"><img data-gorsel="hero3" alt="Kargo ve sevkiyat için karton koliler" loading="eager"><figcaption>Koli &amp; Kargo</figcaption></figure>
-      <figure class="gorsel g4"><img data-gorsel="hero4" alt="Kraft kâğıt torba" loading="eager"><figcaption>Kraft Torba</figcaption></figure>
+      <figure class="gorsel g4"><img data-gorsel="hero4" alt="Kuruyemişçi için logo baskılı poşet" loading="eager"><figcaption>Esnafa Özel Baskı</figcaption></figure>
       <div class="kolaj-rozet">
         <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-kamyon"/></svg>
         <span>Mersin İçi Ücretsiz Teslimat &amp; Numune<small>Merkez ve tüm ilçeler</small></span>
@@ -382,7 +396,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     <div class="urunler">
 
       <article class="kart">
-        <figure class="gorsel"><span class="kart-etiket">Poşet</span><img data-gorsel="poset" alt="Atlet tipi market ve mağaza poşeti" loading="lazy"><figcaption>Atlet / Mağaza Poşeti</figcaption></figure>
+        <figure class="gorsel"><span class="kart-etiket">Poşet</span><img data-gorsel="poset" alt="Paketli baskısız beyaz atlet poşetler" loading="lazy"><figcaption>Atlet / Mağaza Poşeti</figcaption></figure>
         <div class="kart-ic">
           <h3>Baskılı &amp; Baskısız Atlet / Mağaza Poşetleri</h3>
           <p>Firma logonuzla baskılı ya da düz renk baskısız; farklı ebat ve kalınlıklarda dayanıklı atlet ve takviyeli mağaza poşetleri.</p>
@@ -447,7 +461,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       </article>
 
       <article class="kart">
-        <figure class="gorsel"><span class="kart-etiket">Kurumsal</span><img data-gorsel="kurumsal" alt="Üzerinde marka baskısı olan kraft torbalar" loading="lazy"><figcaption>Özel Baskılı Ambalaj</figcaption></figure>
+        <figure class="gorsel"><span class="kart-etiket">Kurumsal</span><img data-gorsel="kurumsal" alt="Teslimata hazır paketlenmiş logo baskılı poşetler" loading="lazy"><figcaption>Özel Baskılı Ambalaj</figcaption></figure>
         <div class="kart-ic">
           <h3>Özel Baskılı Kurumsal Ambalaj Çözümleri</h3>
           <p>Logonuz ve kurumsal renklerinizle markanıza özel poşet, çanta ve ambalaj. İhtiyacınızı anlatın, size uygun çözümü birlikte belirleyelim.</p>
@@ -459,6 +473,31 @@ ul,ol{margin:0;padding:0;list-style:none}
         </div>
       </article>
 
+    </div>
+  </div>
+</section>
+
+<!-- ÜRETİMİMİZDEN ÖRNEKLER -->
+<section class="bolum bolum-gri" id="ornekler">
+  <div class="kap">
+    <div class="baslik">
+      <span class="ust-etiket">Üretimimizden Örnekler</span>
+      <h2>Mersin esnafı için hazırladığımız baskılı poşetler</h2>
+      <p>Stok fotoğraf değil, kendi işlerimiz: tasarım çalışmasından baskıya, paketlenmiş teslimata kadar gerçek siparişlerden kareler.</p>
+    </div>
+    <div class="galeri">
+      <figure class="gorsel"><img data-gorsel="ornek1" alt="Restoran için logo ve telefon baskılı beyaz atlet poşet" loading="lazy"><figcaption>Restoran Poşeti</figcaption></figure>
+      <figure class="gorsel"><img data-gorsel="ornek2" alt="Unlu mamuller işletmesi için kırmızı baskılı poşet" loading="lazy"><figcaption>Fırın &amp; Unlu Mamuller</figcaption></figure>
+      <figure class="gorsel"><img data-gorsel="ornek3" alt="Kuruyemişçi tezgâhında logo baskılı poşetler" loading="lazy"><figcaption>Kuruyemişçi Poşeti</figcaption></figure>
+      <figure class="gorsel"><img data-gorsel="ornek4" alt="Paketlenmiş, teslimata hazır baskılı poşetler" loading="lazy"><figcaption>Teslimata Hazır</figcaption></figure>
+      <figure class="gorsel tasarim"><img data-gorsel="ornek5" alt="Kozmetik mağazası için 24x45 poşet baskı tasarımı" loading="lazy"><figcaption>Tasarım Çalışması</figcaption></figure>
+      <figure class="gorsel tasarim"><img data-gorsel="ornek6" alt="Restoran için 28x50 poşet baskı tasarımı" loading="lazy"><figcaption>Tasarım Çalışması</figcaption></figure>
+      <figure class="gorsel tasarim"><img data-gorsel="ornek7" alt="Pasta fırın için üç farklı poşet tasarım seçeneği" loading="lazy"><figcaption>3 Tasarım Seçeneği</figcaption></figure>
+      <figure class="gorsel tasarim"><img data-gorsel="ornek8" alt="Baskısız siyah atlet poşet" loading="lazy"><figcaption>Baskısız Siyah Poşet</figcaption></figure>
+    </div>
+    <div class="galeri-alt">
+      <div><strong>Sıradaki poşet sizin logonuzla olsun</strong><span>Logonuzu ve istediğiniz ölçüyü gönderin, size özel çalışmayı konuşalım.</span></div>
+      <a class="btn btn-wa" data-wa="Merhaba, sitenizdeki baskı örneklerini gördüm. Kendi logomla baskılı poşet yaptırmak istiyorum." target="_blank" rel="noopener"><svg class="ikon"><use href="#i-wa"/></svg> Logomla Baskı İstiyorum</a>
     </div>
   </div>
 </section>
@@ -661,17 +700,26 @@ ul,ol{margin:0;padding:0;list-style:none}
 var AYAR = {
   whatsapp: "905520185032",
   gorseller: {
-    hero1:    "https://images.unsplash.com/photo-1760565030346-4b947220fe3a", // renkli alışveriş poşetleri/çantaları
+    hero1:    "gorseller/baskili-poset-damak.jpg", // kendi üretimimiz: baskılı atlet poşet
     hero2:    "https://images.unsplash.com/photo-1544816155-12df9643f363", // bej bez çanta
     hero3:    "https://images.unsplash.com/photo-1617909517433-b38d5b21629b", // sarı zeminde karton koliler
-    hero4:    "https://images.unsplash.com/photo-1616429368325-d5d7542b0ec3", // kraft kâğıt torba
-    poset:    "https://images.unsplash.com/photo-1597348989645-46b190ce4918", // beyaz atlet poşet
+    hero4:    "gorseller/baskili-poset-kuruyemis.jpg", // kendi üretimimiz: kuruyemişçi poşeti
+    poset:    "gorseller/baskisiz-beyaz-poset.jpg", // kendi ürünümüz: baskısız beyaz atlet poşet
     bezcanta: "https://images.unsplash.com/photo-1574365569389-a10d488ca3fb", // beyaz bez çanta
     kargo:    "https://images.unsplash.com/photo-1617909518330-40f3712c516c", // bantlı kargo kolisi
     kraft:    "https://images.unsplash.com/photo-1597974828431-9078248d8cc9", // paket servis kutu ve kapları
     balonlu:  "https://images.unsplash.com/photo-1736979110904-d9d9efb35cf6", // balonlu naylon
-    kurumsal: "https://images.unsplash.com/photo-1772479918263-6a140e376026", // baskılı kraft torbalar
-    bolge:    "https://images.unsplash.com/photo-1769355104335-acef3aa4c9b6"  // depoda koliler ve ambalaj malzemeleri
+    kurumsal: "gorseller/baskili-poset-koliler.jpg", // kendi üretimimiz: paketlenmiş baskılı poşetler
+    bolge:    "https://images.unsplash.com/photo-1769355104335-acef3aa4c9b6", // depoda koliler ve ambalaj malzemeleri
+    // "Üretimimizden Örnekler" galerisi
+    ornek1:   "gorseller/baskili-poset-mutfak-namu.jpg",
+    ornek2:   "gorseller/baskili-poset-damak.jpg",
+    ornek3:   "gorseller/baskili-poset-kuruyemis.jpg",
+    ornek4:   "gorseller/baskili-poset-koliler.jpg",
+    ornek5:   "gorseller/tasarim-kozmetik.jpg",
+    ornek6:   "gorseller/tasarim-mutfak-namu.jpg",
+    ornek7:   "gorseller/tasarim-pasta-firin.jpg",
+    ornek8:   "gorseller/baskisiz-siyah-poset.jpg"
   }
 };
 
