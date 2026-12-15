@@ -338,3 +338,10 @@ ul,ol{margin:0;padding:0;list-style:none}
   .cta-bant .dugmeler,.cta-bant .btn{width:100%}
   .alt .kap{grid-template-columns:1fr}
 }
+
+/* ===== Tasarım & dijital pazarlama imzası (footer en alt satır) ===== */
+.imza{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 28px;padding-right:200px;margin-top:-18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06);font-size:.8rem;line-height:1.5;color:#64748B}
+.imza strong{color:#94A3B8;font-weight:600}
+.imza a{color:#CBD5E1;font-weight:600;text-decoration:underline;text-decoration-color:rgba(250,204,21,.45);text-underline-offset:3px}
+.imza a:hover{color:var(--sari)}
+@media (max-width:640px){.imza{flex-direction:column;align-items:center;text-align:center;padding-right:0}}
