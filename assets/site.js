@@ -10,8 +10,8 @@ var AYAR = {
   whatsapp: "905520185032",
   gorseller: {
     hero1:    "gorseller/baskili-poset-damak.jpg", // kendi üretimimiz: baskılı atlet poşet
-    hero2:    "https://images.unsplash.com/photo-1544816155-12df9643f363", // bej bez çanta
-    hero3:    "https://images.unsplash.com/photo-1617909517433-b38d5b21629b", // sarı zeminde karton koliler
+    hero2:    "gorseller/baskisiz-beyaz-poset.jpg", // kendi ürünümüz: beyaz atlet poşet
+    hero3:    "gorseller/baskili-poset-mutfak-namu.jpg", // kendi üretimimiz: baskılı atlet poşet
     hero4:    "gorseller/baskili-poset-kuruyemis.jpg", // kendi üretimimiz: kuruyemişçi poşeti
     poset:    "gorseller/baskisiz-beyaz-poset.jpg", // kendi ürünümüz: baskısız beyaz atlet poşet
     bezcanta: "https://images.unsplash.com/photo-1574365569389-a10d488ca3fb", // beyaz bez çanta
@@ -19,7 +19,7 @@ var AYAR = {
     kraft:    "https://images.unsplash.com/photo-1597974828431-9078248d8cc9", // paket servis kutu ve kapları
     balonlu:  "https://images.unsplash.com/photo-1736979110904-d9d9efb35cf6", // balonlu naylon
     kurumsal: "gorseller/baskili-poset-koliler.jpg", // kendi üretimimiz: paketlenmiş baskılı poşetler
-    bolge:    "https://images.unsplash.com/photo-1769355104335-acef3aa4c9b6", // depoda koliler ve ambalaj malzemeleri
+    bolge:    "gorseller/baskili-poset-koliler.jpg", // kendi üretimimiz: teslimata hazır paketler
     // "Üretimimizden Örnekler" galerisi
     ornek1:   "gorseller/baskili-poset-mutfak-namu.jpg",
     ornek2:   "gorseller/baskili-poset-damak.jpg",

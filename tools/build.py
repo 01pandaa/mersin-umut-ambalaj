@@ -19,7 +19,7 @@ ADIMLAR = arasi('<ol class="adimlar">', "</ol>", True)
 KARTLAR = re.findall(r'<article class="kart">.*?</article>', idx, re.S)
 
 ALAN = "https://www.umutambalajmersin.com/"  # sitenin yayınlandığı alan adı
-SURUM = "5"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
+SURUM = "6"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
 TEL = "tel:+905520185032"
 TELG = "0552 018 50 32"
 e = html.escape
@@ -120,81 +120,87 @@ ORTAK_SSS = [
     ("Fiyatı nasıl öğrenebilirim?", "Fiyat; ürüne, ölçüye, adede ve baskı olup olmamasına göre değişir. İhtiyacınızı WhatsApp'tan yazın veya <strong>0552 018 50 32</strong>'yi arayın, net fiyatı hemen iletelim."),
 ]
 
+# Katalog: 3 kategori. Ürün eklemek/çıkarmak için ilgili "urunler" listesini düzenleyin.
+# Ürün: (ad, açıklama, görsel). Görsel: ("foto", "gorseller/dosya.jpg") ya da
+# ("cizim", sembol, zemin, [renkler], logo_yazisi) -> temsili çizim.
+BOYUT = "Mini, küçük, orta ve büyük boyutlarda."
 URUNLER = [
- dict(slug="atlet-magaza-posetleri", ad="Baskılı & Baskısız Atlet / Mağaza Poşetleri", kisa="Atlet / Mağaza Poşetleri", gorsel="poset",
-  alt="Paketli baskısız beyaz atlet poşetler", etiket="Atlet / Mağaza Poşeti",
-  title="Mersin Baskılı ve Baskısız Atlet Poşet, Mağaza Poşeti | Umut Ambalaj",
-  desc="Mersin'de firma logolu baskılı atlet poşet, baskısız beyaz ve siyah atlet poşet, mağaza poşetleri. Mersin içi numune ve ücretsiz teslimat. 0552 018 50 32",
-  giris="Marketin, manavın, fırının ve butiğin her gün elinden geçen ürün. Firma logonuzla baskılı ya da düz renk baskısız atlet ve mağaza poşetlerini Mersin içinde adresinize ücretsiz teslim ediyoruz.",
-  p=["Poşet, müşterinizin dükkândan çıkarken elinde taşıdığı reklamınızdır. Üzerinde adınız, logonuz ve telefonunuz olan bir poşet, sokakta sizi tanıtmaya devam eder. Sade ve ekonomik bir çözüm arıyorsanız baskısız beyaz ve siyah atlet poşetlerimiz her zaman hazır.",
-     "Örnek çalışmalarımızda <strong>24×45 cm</strong> ve <strong>28×50 cm</strong> gibi ölçüler kullandık. İşletmenizde sattığınız ürüne göre hangi ebadın uygun olduğunu birlikte belirleriz."],
-  cesit=[("Firma logolu baskılı atlet poşet", "Logonuz, işletme adınız ve iletişim bilgilerinizle."), ("Baskısız beyaz atlet poşet", "Günlük kullanım için sade ve ekonomik."), ("Baskısız siyah atlet poşet", "İçini göstermeyen koyu renk seçenek."), ("Mağaza ve butik poşetleri", "Tekstil, ayakkabı ve hediyelik satışları için.")],
-  kullanim=["Market", "Manav", "Fırın & Pastane", "Kuruyemişçi", "Restoran", "Butik", "Eczane", "Züccaciye", "Kozmetik"],
-  galeri=[("ornek1", "Restoran için logo baskılı atlet poşet", "Restoran Poşeti", 0), ("ornek2", "Unlu mamuller için baskılı poşet", "Fırın & Unlu Mamuller", 0), ("ornek3", "Kuruyemişçi için baskılı poşet", "Kuruyemişçi Poşeti", 0), ("ornek8", "Baskısız siyah atlet poşet", "Baskısız Siyah", 1)],
-  sss=[("Baskılı poşet için ne göndermem gerekiyor?", "Logonuzu (varsa), poşette yer almasını istediğiniz yazıları, istediğiniz ölçüyü ve yaklaşık adedi iletmeniz yeterli. Logonuz yoksa da birlikte bir çalışma hazırlayabiliriz.")]),
- dict(slug="bez-canta", ad="Bez Çanta (Ham Bez, Tela, Baskılı / Baskısız)", kisa="Bez Çanta", gorsel="bezcanta",
-  alt="Ham bez çanta", etiket="Ham Bez & Tela Çanta",
-  title="Mersin Bez Çanta: Ham Bez, Tela, Baskılı ve Baskısız | Umut Ambalaj",
-  desc="Mersin'de ham bez çanta ve tela çanta; logo baskılı veya baskısız. Butik, fuar, promosyon ve mağazalar için. Numune imkânı, Mersin içi ücretsiz teslimat.",
-  giris="Tekrar tekrar kullanılan, markanızı aylarca sokakta taşıyan çanta. Ham bez ve tela çantaları logo baskılı ya da sade olarak hazırlıyor, Mersin içinde ücretsiz teslim ediyoruz.",
-  p=["Bez çanta tek kullanımlık değildir; müşteriniz onu pazara, işe, okula götürür. Bu yüzden üzerine basılan logo, sıradan bir poşetten çok daha uzun süre görünür kalır. Mağaza açılışları, kampanyalar, fuarlar ve kurumsal hediyeler için güçlü bir tanıtım aracıdır.",
-     "Ham bez doğal ve sağlam dokusuyla, tela çanta ise hafifliği ve ekonomik oluşuyla tercih edilir. Hangisinin işletmenize uygun olduğuna numuneyi elinize alarak karar verebilirsiniz."],
-  cesit=[("Ham bez çanta", "Doğal dokulu, dayanıklı, uzun ömürlü."), ("Tela çanta", "Hafif ve ekonomik; yüksek adetli dağıtımlar için."), ("Logo baskılı bez çanta", "Markanıza özel baskıyla."), ("Baskısız bez çanta", "Sade kullanım için.")],
-  kullanim=["Butik", "Kitabevi", "Kozmetik", "Fuar & Etkinlik", "Promosyon", "Açılış & Kampanya", "Dernek & Kurum"],
-  galeri=[], sss=[("Bez çantaya kendi logomu bastırabilir miyim?", "Evet. Logonuzu ve istediğiniz adedi iletin; baskılı bez çanta için size bilgi ve fiyat verelim.")]),
- dict(slug="kargo-poseti-koli-bandi-strec-film", ad="Kargo Poşetleri, Koli Bandı ve Streç Filmler", kisa="Kargo Poşeti, Koli Bandı, Streç Film", gorsel="kargo",
-  alt="Koli bandı ile kapatılmış kargo kolileri", etiket="Kargo & Sevkiyat",
-  title="Mersin Kargo Poşeti, Koli Bandı ve Streç Film | Umut Ambalaj",
-  desc="Mersin'de e-ticaret ve sevkiyat için kargo poşeti, koli bandı ve streç film. Mersin içi ücretsiz teslimat ve numune imkânı. Hemen arayın: 0552 018 50 32",
-  giris="Gönderiniz müşterinize nasıl ulaşırsa markanız öyle hatırlanır. Kargo poşeti, koli bandı ve streç film ihtiyacınızı tek siparişle karşılayın; Mersin içinde ücretsiz teslim edelim.",
-  p=["İnternetten satış yapan işletmeler için paketleme malzemesi sürekli tükenen bir kalemdir. Kargo poşeti, koli bandı ve streç filmi ayrı ayrı yerlerden aramak yerine tek adresten düzenli olarak temin edebilirsiniz.",
-     "Tekstil gibi kırılmayan ürünler için kargo poşeti hızlı ve ekonomik bir çözümdür. Koliyle gönderim yapıyorsanız sağlam bir bant, palet ya da toplu ürün sevk ediyorsanız streç film işinizi güvenceye alır."],
-  cesit=[("Kargo poşetleri", "Tekstil ve kırılmayan ürün gönderileri için."), ("Koli bantları", "Kolilerin güvenle kapatılması için."), ("Streç filmler", "Palet ve toplu ürün sarımı için.")],
-  kullanim=["E-ticaret", "Butik & Tekstil", "Kargo şubeleri", "Depo", "Toptancı", "Nakliye", "Taşınma"],
-  galeri=[], sss=[("Düzenli sipariş verebilir miyim?", "Evet. Mersin merkez ve ilçelere düzenli sevkiyat yapıyoruz; ihtiyacınız oldukça WhatsApp'tan yazmanız yeterli.")]),
- dict(slug="kraft-torba-kese-kagidi-gida-ambalaji", ad="Kraft Torba, Kese Kâğıdı ve Gıda / Paket Servis Ambalajları", kisa="Kraft Torba, Kese Kâğıdı, Gıda Ambalajı", gorsel="kraft",
-  alt="Paket servis kutu ve kapları", etiket="Gıda & Paket Servis",
-  title="Mersin Kraft Torba, Kese Kâğıdı ve Paket Servis Ambalajı | Umut Ambalaj",
-  desc="Mersin'de restoran, kafe, fırın ve kuruyemişçiler için kraft torba, kese kâğıdı ve gıda / paket servis ambalajları. Numune ve ücretsiz teslimat.",
-  giris="Paket servisin müşterinin kapısına nasıl gittiği, lezzetin kendisi kadar önemlidir. Kraft torba, kese kâğıdı ve gıda ambalajlarını Mersin içinde işletmenize ücretsiz teslim ediyoruz.",
-  p=["Restoran, kafe, fırın, pastane ve kuruyemişçiler için ambalaj her gün kullanılan bir sarf malzemesidir. Yoğun saatte torbanın bitmesi ya da siparişin özensiz bir poşetle gitmesi istenmeyen durumlardır; düzenli tedarik bu yüzden önemlidir.",
-     "Kraft torbalar doğal görünümüyle paket servise şık bir hava katar, kese kâğıtları tezgâh satışında pratik bir çözümdür. Kullanacağınız ürüne uygun ambalajı numune üzerinden birlikte seçebiliriz."],
-  cesit=[("Kraft torbalar", "Paket servis ve gel-al siparişleri için."), ("Kese kâğıtları", "Fırın, pastane, kuruyemiş ve tezgâh satışı için."), ("Gıda ve paket servis ambalajları", "Restoran ve kafelerin günlük ihtiyaçları için.")],
-  kullanim=["Restoran", "Kafe", "Fırın & Pastane", "Kuruyemişçi", "Tatlıcı", "Büfe", "Paket servis"],
-  galeri=[], sss=[("Kraft torbaya logo bastırabilir miyim?", "İşletmenize özel baskı talepleriniz için <a class=\"ic\" href=\"ozel-baskili-kurumsal-ambalaj.html\">özel baskılı ambalaj</a> sayfamıza göz atın veya doğrudan WhatsApp'tan yazın.")]),
- dict(slug="kilitli-poset-balonlu-naylon", ad="Kilitli Poşet, Balonlu Naylon ve Koruyucu Ambalajlar", kisa="Kilitli Poşet, Balonlu Naylon", gorsel="balonlu",
-  alt="Balonlu naylon koruyucu ambalaj", etiket="Koruyucu Ambalaj",
-  title="Mersin Kilitli Poşet, Balonlu Naylon ve Koruyucu Ambalaj | Umut Ambalaj",
-  desc="Mersin'de kilitli poşet, balonlu naylon ve koruyucu ambalaj malzemeleri. Kırılacak ürünler ve küçük parçalar için. Mersin içi ücretsiz teslimat.",
-  giris="Kırılan bir ürün hem iade hem müşteri kaybı demektir. Balonlu naylon, kilitli poşet ve koruyucu ambalajlarla ürünlerinizi güvenle saklayın ve gönderin.",
-  p=["Cam, seramik, elektronik gibi hassas ürünlerde koruyucu ambalaj, ürünün kendisinden çok daha ucuza gelen bir sigortadır. Balonlu naylon darbeyi emer; ürününüz kargoda ve taşınmada zarar görmeden yerine ulaşır.",
-     "Kilitli poşetler ise takı, aksesuar, vida, yedek parça ve numune gibi küçük ürünleri düzenli ve temiz tutar; açılıp tekrar kapatılabildiği için depoda ve tezgâhta büyük kolaylık sağlar."],
-  cesit=[("Balonlu naylon", "Kırılacak ve hassas ürünlerin sarımı için."), ("Kilitli poşetler", "Küçük parça, takı, aksesuar ve numuneler için."), ("Koruyucu ambalajlar", "Sevkiyat ve depolamada ek koruma için.")],
-  kullanim=["Elektronik", "Cam & Züccaciye", "Takı & Aksesuar", "Yedek parça", "E-ticaret", "Taşınma", "Hırdavat"],
-  galeri=[], sss=[]),
- dict(slug="ozel-baskili-kurumsal-ambalaj", ad="Özel Baskılı Kurumsal Ambalaj Çözümleri", kisa="Özel Baskılı Kurumsal Ambalaj", gorsel="kurumsal",
-  alt="Teslimata hazır paketlenmiş logo baskılı poşetler", etiket="Özel Baskılı Ambalaj",
-  title="Mersin Özel Baskılı Poşet ve Kurumsal Ambalaj | Umut Ambalaj",
-  desc="Mersin'de logonuzla özel baskılı poşet, bez çanta ve kurumsal ambalaj. Tasarım çalışması, numune imkânı ve Mersin içi ücretsiz teslimat. 0552 018 50 32",
-  giris="Logonuz, renkleriniz ve iletişim bilgilerinizle size özel ambalaj. Tasarım çalışmasından baskıya ve teslimata kadar süreci tek muhatapla, zahmetsizce tamamlayın.",
-  p=["Her işletmenin bir poşeti olabilir; ama müşterinin aklında kalan, üzerinde markası olandır. Özel baskılı ambalaj, küçük bir esnafı da büyük bir zinciri de müşterisinin gözünde bir adım öne taşır.",
-     "Süreç basit: logonuzu ve isteğinizi iletirsiniz, biz baskı ölçüsüne uygun tasarım çalışmasını hazırlarız. Aşağıdaki örneklerde görebileceğiniz gibi aynı işletme için birden fazla tasarım seçeneği sunduğumuz da olur; siz hangisini beğenirseniz baskıya o girer."],
-  cesit=[("Logonuzu ve isteğinizi iletin", "WhatsApp'tan logo, yazılar, ölçü ve adet bilgisini gönderin."), ("Tasarım çalışmasını görün", "Baskı ölçüsüne göre hazırlanan çalışmayı inceleyin."), ("Onaylayın, baskıya girsin", "Beğendiğiniz tasarım üretime alınır."), ("Ücretsiz teslim alın", "Siparişiniz Mersin içindeki adresinize getirilir.")],
-  cesit_baslik="Özel baskı süreci nasıl işler?",
-  kullanim=["Zincir mağaza", "Restoran & Kafe", "Fırın & Pastane", "Kozmetik", "Marka & Franchise", "Otel", "Kurum & Dernek", "Açılış & Kampanya"],
-  galeri=[("ornek5", "Kozmetik mağazası için poşet baskı tasarımı", "Tasarım Çalışması", 1), ("ornek6", "Restoran için poşet baskı tasarımı", "Tasarım Çalışması", 1), ("ornek7", "Pasta fırın için üç tasarım seçeneği", "3 Tasarım Seçeneği", 1), ("ornek1", "Baskısı tamamlanmış restoran poşeti", "Baskı Sonrası", 0)],
-  sss=[("Logom yok, yine de baskılı poşet yaptırabilir miyim?", "Evet. İşletme adınızı ve poşette olmasını istediğiniz bilgileri iletin; size uygun bir çalışma hazırlayalım."),
-       ("Hangi ürünlere baskı yapılıyor?", "Atlet ve mağaza poşetleri ile bez çantalar başta olmak üzere, ihtiyacınız olan ürün için baskı seçeneklerini WhatsApp'tan sorabilirsiniz.")]),
+ dict(slug="posetler", ad="Poşetler", kisa="Poşetler", ikon="u-atlet",
+  title="Mersin Poşet: Hışır, Beyaz, Siyah, Renkli Poşet ve Çerez Torbası | Umut Ambalaj",
+  desc="Mersin'de hışır poşet, renkli hışır poşet, beyaz, siyah ve renkli poşet, çerez torbası. Mini, küçük, orta ve büyük boy. Mersin içi elden teslimat.",
+  giris="Market, manav, fırın ve her türlü esnaf için baskısız poşetler. Hepsi mini, küçük, orta ve büyük boy seçenekleriyle; Mersin içinde elden teslim.",
+  ozet="Günlük kullanım için baskısız poşetler; mini, küçük, orta ve büyük boy seçenekleriyle.",
+  urunler=[
+   ("Hışır Poşet", BOYUT, ("cizim", "u-atlet", "sari", ["rgba(255,255,255,.88)"], "")),
+   ("Renkli Hışır Poşet", BOYUT, ("cizim", "u-atlet", "", ["#F472B6", "#38BDF8", "#FACC15"], "")),
+   ("Beyaz Poşet", BOYUT, ("foto", "gorseller/baskisiz-beyaz-poset.jpg")),
+   ("Siyah Poşet", BOYUT, ("foto", "gorseller/baskisiz-siyah-poset.jpg")),
+   ("Renkli Poşet", BOYUT, ("cizim", "u-atlet", "", ["#EF4444", "#22C55E", "#3B82F6"], "")),
+   ("Çerez Torbası", BOYUT, ("cizim", "u-torba", "sari", ["rgba(255,255,255,.9)"], "")),
+  ]),
+ dict(slug="baskili-posetler", ad="Baskılı Poşetler", kisa="Baskılı Poşetler", ikon="u-magaza",
+  title="Mersin Baskılı Poşet: Atlet, Mağaza, Baklava Poşeti | Umut Ambalaj",
+  desc="Mersin'de firma logolu baskılı atlet poşet, baskılı mağaza poşeti, kulplu baskılı baklava poşeti ve gülen yüz baskılı poşet. Mersin içi elden teslimat.",
+  giris="Logonuz, işletme adınız ve telefonunuzla size özel baskılı poşetler. Tasarım çalışmasından baskıya ve teslimata kadar tek muhatapla.",
+  ozet="Firma logonuz ve bilgilerinizle size özel baskılı poşetler.",
+  urunler=[
+   ("Baskılı Atlet Poşet", "Logonuz ve iletişim bilgilerinizle baskılı atlet poşet.", ("foto", "gorseller/baskili-poset-mutfak-namu.jpg")),
+   ("Baskılı Mağaza Poşeti", "Mağaza ve butikler için logo baskılı poşet.", ("cizim", "u-magaza", "sari", ["#0F172A"], "LOGONUZ")),
+   ("Baskılı Baklava Poşeti (Kulplu)", "Tatlıcı ve baklavacılar için kulplu, baskılı poşet.", ("cizim", "u-kulplu", "", ["#0F172A"], "LOGONUZ")),
+   ("Gülen Yüz Baskılı Poşet", "Hazır gülen yüz baskılı poşet.", ("cizim", "u-gulen", "koyu", [""], "")),
+  ]),
+ dict(slug="ambalaj-malzemeleri", ad="Ambalaj Malzemeleri", kisa="Ambalaj Malzemeleri", ikon="u-kap",
+  title="Mersin Ambalaj Malzemeleri: Sızdırmaz Kap, Köpük Tabak, Ekmek Kâğıdı, Streç | Umut Ambalaj",
+  desc="Mersin'de sızdırmaz kaplar, köpük tabaklar, ekmek kâğıdı ve streç. Restoran, fırın, market ve paket servis için. Mersin içi elden teslimat.",
+  giris="Restoran, lokanta, fırın, market ve paket servis yapan işletmelerin her gün kullandığı ambalaj malzemeleri; Mersin içinde elden teslim.",
+  ozet="Gıda işletmeleri ve paket servis için günlük ambalaj malzemeleri.",
+  urunler=[
+   ("Sızdırmaz Kaplar", "Paket servis ve gıda saklama için.", ("cizim", "u-kap", "sari", ["#FFFFFF"], "")),
+   ("Köpük Tabaklar", "Gıda sunumu ve paketleme için.", ("cizim", "u-tabak", "koyu", ["#FFFFFF"], "")),
+   ("Ekmek Kâğıdı", "Fırın ve unlu mamul paketleme için.", ("cizim", "u-kagit", "", ["#D6B98C"], "")),
+   ("Streç", "Gıda ve ürün sarımı için.", ("cizim", "u-strec", "sari", ["rgba(255,255,255,.92)"], "")),
+  ]),
 ]
+# Eski ürün sayfaları -> yeni kategori sayfasına yönlendirme (eski bağlantılar ve reklam adresleri bozulmasın)
+YONLENDIR = {
+ "atlet-magaza-posetleri.html": "posetler.html",
+ "ozel-baskili-kurumsal-ambalaj.html": "baskili-posetler.html",
+ "kargo-poseti-koli-bandi-strec-film.html": "ambalaj-malzemeleri.html",
+ "kraft-torba-kese-kagidi-gida-ambalaji.html": "ambalaj-malzemeleri.html",
+ "kilitli-poset-balonlu-naylon.html": "posetler.html",
+ "bez-canta.html": "urunler.html",
+}
+
+def urun_karti(u):
+    ad, acik, g = u
+    if g[0] == "foto":
+        gorsel = f'<div class="urun-gorsel"><img src="{g[1]}" alt="{e(ad)}" loading="lazy"></div>'
+    else:
+        _, sembol, zemin, renkler, logo = g
+        cls = ["", "s2", "s3"]
+        sv = "".join(f'<svg class="{cls[i]}" viewBox="0 0 100 120" aria-hidden="true"' + (f' style="color:{r}"' if r else "") + f'><use href="#{sembol}"/></svg>' for i, r in enumerate(renkler))
+        lg = f'<span class="logo-yazi">{logo}</span>' if logo else ""
+        gorsel = f'<div class="urun-gorsel {zemin}" role="img" aria-label="{e(ad)} (temsili çizim)">{sv}{lg}<span class="temsili">Temsili çizim</span></div>'
+    m = f"Merhaba, {ad} hakkında bilgi ve fiyat almak istiyorum."
+    return f'<article class="urun">{gorsel}<div class="urun-ic"><h4>{e(ad)}</h4><p>{e(acik)}</p>' + wa(m, "WhatsApp'ta Sor", "btn btn-wa btn-kucuk") + '</div></article>'
+
+def kategori_blok(k, link=True):
+    tumu = ('<a class="tumu" href="' + k["slug"] + '.html">' + e(k["ad"]) + ' sayfası →</a>') if link else ""
+    kartlar = "".join(urun_karti(u) for u in k["urunler"])
+    return ('<div class="kategori" id="' + k["slug"] + '">\n      <div class="kategori-bas"><h3>' + e(k["ad"]) + '</h3>' + tumu + '<p>' + k["ozet"] + '</p></div>\n'
+            '      <div class="urun-izgara">' + kartlar + '</div>\n    </div>')
+
+BASKI_ADIM = [("Logonuzu ve isteğinizi iletin", "WhatsApp'tan logo, yazılar, ölçü ve adet bilgisini gönderin."), ("Tasarım çalışmasını görün", "Baskı ölçüsüne göre hazırlanan çalışmayı inceleyin."), ("Onaylayın, baskıya girsin", "Beğendiğiniz tasarım üretime alınır."), ("Elden teslim alın", "Siparişiniz Mersin içindeki adresinize getirilir.")]
+BASKI_GALERI = [("ornek1", "Restoran için logo baskılı atlet poşet", "Restoran Poşeti", 0), ("ornek2", "Unlu mamuller için baskılı poşet", "Fırın & Unlu Mamuller", 0), ("ornek3", "Kuruyemişçi için baskılı poşet", "Kuruyemişçi Poşeti", 0), ("ornek4", "Paketlenmiş, teslimata hazır baskılı poşetler", "Teslimata Hazır", 0), ("ornek5", "Kozmetik mağazası için poşet baskı tasarımı", "Tasarım Çalışması", 1), ("ornek6", "Restoran için poşet baskı tasarımı", "Tasarım Çalışması", 1), ("ornek7", "Pasta fırın için üç tasarım seçeneği", "3 Tasarım Seçeneği", 1)]
 
 ILCELER = [
  dict(slug="yenisehir", ad="Yenişehir", ek="'de", ozet="Adresimizin bulunduğu ilçe; numune ve teslimatta kapı komşunuzuz.",
   p=["Umut Poşet Bez Çanta ve Ambalaj'ın adresi Yenişehir'de, <strong>Eğriçam Mahallesi 2270 Sokak No:2</strong>'de. İlçedeki işletmeler için bu, numuneyi görmek ve siparişi teslim almak açısından büyük kolaylık demek.",
-     "Yenişehir; cadde mağazaları, alışveriş merkezleri çevresindeki butikleri, kafeleri, restoranları ve ofisleriyle Mersin'in en hareketli ticaret bölgelerinden biri. Mağaza poşetinden paket servis torbasına, bez çantadan kargo malzemesine kadar ihtiyaçlarınızı karşılıyoruz."],
+     "Yenişehir; cadde mağazaları, alışveriş merkezleri çevresindeki butikleri, kafeleri, restoranları ve ofisleriyle Mersin'in en hareketli ticaret bölgelerinden biri. Baskısız poşetten logolu mağaza poşetine, sızdırmaz kaptan streçe kadar ihtiyaçlarınızı karşılıyoruz."],
   isletme=["Butik & Mağaza", "Kafe & Restoran", "Kozmetik", "Eczane", "Market", "E-ticaret"]),
  dict(slug="mezitli", ad="Mezitli", ek="'de", ozet="Sahil boyu kafe, restoran ve butiklere düzenli sevkiyat.",
   p=["Mezitli; sahil şeridindeki kafeleri, restoranları, pastaneleri ve cadde butikleriyle paket servis ve mağaza ambalajına en çok ihtiyaç duyulan ilçelerden biri. Yenişehir'deki adresimizden Mezitli'ye düzenli olarak sevkiyat yapıyoruz.",
-     "Paket servis için kraft torba ve gıda ambalajı, mağazanız için logolu poşet ya da bez çanta; hangisine ihtiyacınız varsa numunesini görüp siparişinizi ücretsiz teslim alabilirsiniz."],
+     "Paket servis için sızdırmaz kap ve poşet, mağazanız için logolu baskılı poşet; hangisine ihtiyacınız varsa numunesini görüp siparişinizi ücretsiz teslim alabilirsiniz."],
   isletme=["Kafe & Restoran", "Pastane", "Butik", "Market", "Manav", "Kuruyemişçi"]),
  dict(slug="toroslar", ad="Toroslar", ek="'da", ozet="Mahalle esnafı, market, fırın ve pazarcılar için poşet ve ambalaj.",
   p=["Toroslar, Mersin'in merkez ilçelerinden biri ve mahalle esnafının yoğun olduğu bir bölge. Market, bakkal, manav, fırın, kasap ve pazarcıların günlük poşet ihtiyacını baskılı ve baskısız seçeneklerle karşılıyoruz.",
@@ -205,8 +211,8 @@ ILCELER = [
      "Yoğun satış yapan dükkânlar için baskısız atlet poşetlerde düzenli tedarik, markasını öne çıkarmak isteyenler için logolu baskı seçenekleri sunuyoruz. Teslimat Akdeniz'deki adresinize ücretsizdir."],
   isletme=["Çarşı esnafı", "Toptancı", "Kuruyemişçi", "Baharatçı", "Tekstil", "Lokanta"]),
  dict(slug="tarsus", ad="Tarsus", ek="'ta", ozet="Tarsus çarşısına ve işletmelerine Mersin'den düzenli sevkiyat.",
-  p=["Tarsus; köklü çarşısı, şalgamcısından cezeryecisine kendine özgü esnafı ve canlı ticaretiyle Mersin'in en büyük ilçelerinden. Tarsus'taki işletmelere de baskılı ve baskısız poşet, bez çanta ve ambalaj ürünlerimizi ulaştırıyoruz.",
-     "Yöresel ürün satan işletmeler için üzerinde marka adı bulunan poşet ve çantalar, ürünü Tarsus'tan başka şehirlere taşıyan birer tanıtım aracıdır. Teslimat günü için WhatsApp'tan bilgi alabilirsiniz."],
+  p=["Tarsus; köklü çarşısı, şalgamcısından cezeryecisine kendine özgü esnafı ve canlı ticaretiyle Mersin'in en büyük ilçelerinden. Tarsus'taki işletmelere de baskılı ve baskısız poşet ile ambalaj ürünlerimizi ulaştırıyoruz.",
+     "Yöresel ürün satan işletmeler için üzerinde marka adı bulunan baskılı poşetler, ürünü Tarsus'tan başka şehirlere taşıyan birer tanıtım aracıdır. Teslimat günü için WhatsApp'tan bilgi alabilirsiniz."],
   isletme=["Yöresel ürün", "Tatlıcı", "Lokanta", "Market", "Kuruyemişçi", "Tekstil"]),
  dict(slug="erdemli", ad="Erdemli", ek="'de", ozet="Erdemli ve sahil hattındaki işletmelere poşet ve ambalaj.",
   p=["Erdemli; narenciyesi, seraları ve sahil boyunca uzanan yazlık bölgeleriyle hem tarım hem turizm ilçesi. Market, manav, restoran ve sezonluk işletmelerin poşet ve ambalaj ihtiyacını karşılıyoruz.",
@@ -239,55 +245,60 @@ def yan(mesaj, liste_baslik, liste):
 def mini_urunler():
     s = '<div class="mini-urunler">'
     for u in URUNLER:
-        s += f'<a class="mini-urun" href="{u["slug"]}.html"><figure class="gorsel"><img data-gorsel="{u["gorsel"]}" alt="" loading="lazy"></figure>{e(u["kisa"])}</a>'
+        s += '<a class="mini-urun" href="' + u["slug"] + '.html"><span class="mini-ikon"><svg viewBox="0 0 100 120" aria-hidden="true"><use href="#' + u["ikon"] + '"/></svg></span>' + e(u["kisa"]) + '</a>'
     return s + "</div>"
 
-# ------------------------------------------------------------------ ÜRÜN SAYFALARI
-for u in URUNLER:
-    sorular = u["sss"] + ORTAK_SSS
-    mesaj = f'Merhaba, {u["kisa"]} hakkında bilgi ve fiyat almak istiyorum.'
-    gal = ""
-    if u["galeri"]:
-        gal = '<h2>Üretimimizden örnekler</h2><div class="galeri">' + "".join(
-            f'<figure class="gorsel{" tasarim" if t else ""}"><img data-gorsel="{k}" alt="{e(a)}" loading="lazy"><figcaption>{e(c)}</figcaption></figure>' for k, a, c, t in u["galeri"]) + "</div>"
-    diger = [(x["kisa"], x["slug"] + ".html") for x in URUNLER if x is not u]
-    govde = hero(kirinti(("Ürünler", "urunler.html"), (u["kisa"], "")), e(u["ad"]), u["giris"],
-                 wa(mesaj, "WhatsApp'tan Teklif Al") + ara(), u["gorsel"], u["alt"], e(u["etiket"]))
-    govde += f'''
-<section class="bolum">
-  <div class="kap icerik">
-    <div class="yazi">
-      <h2>{"Neden özel baskı?" if u["slug"].startswith("ozel") else e(u["kisa"]) + " neden önemli?"}</h2>
-      <p>{u["p"][0]}</p>
-      <p>{u["p"][1]}</p>
-      <h2>{u.get("cesit_baslik", "Çeşitler ve seçenekler")}</h2>
-      {tik(u["cesit"])}
-      <h2>Kimler kullanıyor?</h2>
-      <ul class="kullanim">{"".join(f"<li>{e(k)}</li>" for k in u["kullanim"])}</ul>
-      {gal}
-      <h2>Nasıl sipariş verilir?</h2>
-      <p>WhatsApp'tan yazın ya da arayın; ihtiyacınız olan ürünü, ölçüyü ve yaklaşık adedi iletin. Mersin içindeyseniz numuneyi yerinde görün, teklifinizi alın ve siparişinizi adresinize ücretsiz teslim alın. Ayrıntılar için <a class="ic" href="numune-teslimat.html">Numune &amp; Teslimat</a> sayfasına bakabilirsiniz.</p>
-      <h2>Sık sorulan sorular</h2>
-      {sss(sorular)}
-    </div>
-    {yan(mesaj, "Diğer ürünler", diger)}
-  </div>
-</section>
-''' + cta(f'{e(u["kisa"])} için teklif alın', "Ölçü ve adedi yazın, fiyatı hemen iletelim.", mesaj)
-    sayfa(u["slug"] + ".html", u["title"], u["desc"], govde, sss_ld(sorular))
+SIPARIS_P = ('<h2>Nasıl sipariş verilir?</h2><p>WhatsApp\'tan yazın ya da arayın; ihtiyacınız olan ürünü, boyutu ve yaklaşık adedi iletin. '
+             'Mersin içindeyseniz numuneyi görün, teklifinizi alın, siparişiniz adresinize elden teslim edilsin. '
+             'Ayrıntılar için <a class="ic" href="numune-teslimat.html">Numune &amp; Teslimat</a> sayfasına bakabilirsiniz.</p>')
 
-# ------------------------------------------------------------------ ÜRÜNLER
-kartlar = "\n".join(KARTLAR)
-govde = hero(kirinti(("Ürünler", "")), "Poşet, Bez Çanta ve Ambalaj Ürünlerimiz",
-             "Baskılı ve baskısız poşetten bez çantaya, kargo malzemesinden gıda ambalajına kadar işletmenizin ihtiyacı olan ürün grupları. Ayrıntı için ürünü seçin ya da doğrudan WhatsApp'tan sorun.",
+# ------------------------------------------------------------------ KATEGORİ SAYFALARI
+for k in URUNLER:
+    mesaj = "Merhaba, " + k["ad"] + " hakkında bilgi ve fiyat almak istiyorum."
+    sorular = list(ORTAK_SSS)
+    ek = ""
+    if k["slug"] == "posetler":
+        sorular.insert(0, ("Hangi boyutlar var?", "Poşetlerimiz mini, küçük, orta ve büyük boy seçenekleriyle sunulur. Hangi boyun işinize uygun olduğunu numune üzerinden birlikte belirleyebiliriz."))
+    elif k["slug"] == "baskili-posetler":
+        sorular.insert(0, ("Baskılı poşet için ne göndermem gerekiyor?", "Logonuzu (varsa), poşette yer almasını istediğiniz yazıları, istediğiniz ölçüyü ve yaklaşık adedi iletmeniz yeterli. Logonuz yoksa da birlikte bir çalışma hazırlayabiliriz."))
+        ek = "<h2>Baskı süreci nasıl işler?</h2>" + tik(BASKI_ADIM) + '<h2>Üretimimizden örnekler</h2><div class="galeri">' + "".join(
+            '<figure class="gorsel' + (" tasarim" if t else "") + '"><img data-gorsel="' + g + '" alt="' + e(a) + '" loading="lazy"><figcaption>' + e(c) + '</figcaption></figure>' for g, a, c, t in BASKI_GALERI) + "</div>"
+    diger = [(x["kisa"], x["slug"] + ".html") for x in URUNLER if x is not k] + [("Tüm ürünler", "urunler.html")]
+    govde = hero(kirinti(("Ürünler", "urunler.html"), (k["kisa"], "")), e(k["ad"]), k["giris"], wa(mesaj, "WhatsApp'tan Teklif Al") + ara())
+    govde += ('\n<section class="bolum"><div class="kap">' + kategori_blok(k, False) + '</div></section>\n'
+              '<section class="bolum bolum-gri">\n  <div class="kap icerik">\n    <div class="yazi">\n      ' + ek + SIPARIS_P +
+              '<h2>Sık sorulan sorular</h2>' + sss(sorular) + '\n    </div>\n    ' + yan(mesaj, "Diğer ürün grupları", diger) + '\n  </div>\n</section>\n')
+    govde += cta(e(k["ad"]) + " için teklif alın", "Ürünü, boyutu ve adedi yazın, fiyatı hemen iletelim.", mesaj)
+    sayfa(k["slug"] + ".html", k["title"], k["desc"], govde, sss_ld(sorular))
+
+# ------------------------------------------------------------------ ÜRÜNLER (tüm katalog)
+katalog = "\n    ".join(kategori_blok(k) for k in URUNLER)
+govde = hero(kirinti(("Ürünler", "")), "Poşet ve Ambalaj Ürünlerimiz",
+             "Baskısız poşetler, firma logolu baskılı poşetler ve ambalaj malzemeleri. Ürünün altındaki butondan WhatsApp'tan sorun ya da hemen arayın.",
              wa("Merhaba, ürünleriniz hakkında bilgi ve fiyat almak istiyorum.", "WhatsApp'tan Teklif Al") + ara())
-govde += f'''
-<section class="bolum"><div class="kap"><div class="urunler">
-{kartlar}
-</div></div></section>
-''' + cta("Aradığınız ürünü bulamadınız mı?", "Listede olmayan poşet ve ambalaj ürünleri için de bize yazın.", "Merhaba, sitenizde göremediğim bir ürün hakkında bilgi almak istiyorum: ")
-sayfa("urunler.html", "Ürünler: Poşet, Bez Çanta ve Ambalaj Malzemeleri | Umut Ambalaj Mersin",
-      "Mersin'de atlet ve mağaza poşeti, bez çanta, kargo poşeti, koli bandı, streç film, kraft torba, kese kâğıdı, balonlu naylon ve özel baskılı ambalaj.", govde)
+govde += '\n<section class="bolum"><div class="kap">\n    ' + katalog + '\n</div></section>\n'
+govde += cta("Aradığınız ürünü bulamadınız mı?", "Listede olmayan poşet ve ambalaj ürünleri için de bize yazın.", "Merhaba, sitenizde göremediğim bir ürün hakkında bilgi almak istiyorum: ")
+sayfa("urunler.html", "Ürünler: Poşet, Baskılı Poşet ve Ambalaj Malzemeleri | Umut Ambalaj Mersin",
+      "Mersin'de hışır, beyaz, siyah ve renkli poşet, çerez torbası, baskılı atlet ve mağaza poşeti, baklava poşeti, sızdırmaz kap, köpük tabak, ekmek kâğıdı ve streç.", govde)
+
+# ------------------------------------------------------------------ ANA SAYFA KATALOĞU (index.html içine yazılır)
+ana_katalog = ('<section class="bolum" id="urunler">\n  <div class="kap">\n    <div class="baslik">\n      <span class="ust-etiket">Ürün Kataloğu</span>\n'
+               '      <h2>İşletmenizin ihtiyacı olan poşet ve ambalaj ürünleri tek adreste</h2>\n'
+               "      <p>Baskısız poşetler, logonuzla baskılı poşetler ve ambalaj malzemeleri. Boyut, adet ve fiyat için ürünün altındaki butondan WhatsApp'tan yazmanız yeterli.</p>\n"
+               '    </div>\n    ' + katalog + '\n  </div>\n</section>\n')
+ham = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
+b1 = ham.index("<!-- KATALOG:BAS -->") + len("<!-- KATALOG:BAS -->"); b2 = ham.index("<!-- KATALOG:SON -->")
+open(os.path.join(KOK, "index.html"), "w", encoding="utf-8").write(ham[:b1] + "\n" + ana_katalog + ham[b2:])
+print("güncellendi: index.html (katalog)")
+
+# ------------------------------------------------------------------ ESKİ ADRESLER -> YÖNLENDİRME
+for eski, yeni in YONLENDIR.items():
+    open(os.path.join(KOK, eski), "w", encoding="utf-8").write(
+        '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Umut Poşet Bez Çanta ve Ambalaj</title>'
+        '<meta name="robots" content="noindex"><link rel="canonical" href="' + ALAN + yeni + '">'
+        '<meta http-equiv="refresh" content="0; url=' + yeni + '"></head>'
+        '<body><p><a href="' + yeni + '">Sayfa taşındı, devam etmek için tıklayın.</a></p></body></html>\n')
+    print("yönlendirme:", eski, "->", yeni)
 
 # ------------------------------------------------------------------ İLÇE SAYFALARI
 for il in ILCELER:
@@ -298,7 +309,7 @@ for il in ILCELER:
                ORTAK_SSS[2]]
     diger = [(x["ad"] + " poşet ve ambalaj", x["slug"] + "-poset-ambalaj.html") for x in ILCELER if x is not il]
     govde = hero(kirinti(("Hizmet Bölgeleri", "hizmet-bolgeleri.html"), (ad, "")),
-                 f"{yer} Baskılı Poşet, Bez Çanta ve Ambalaj", il["ozet"] + " Mersin içi numune imkânı ve ücretsiz teslimat.",
+                 f"{yer} Baskılı ve Baskısız Poşet, Ambalaj", il["ozet"] + " Mersin içi numune imkânı ve ücretsiz teslimat.",
                  wa(mesaj, "WhatsApp'tan Teklif Al") + ara())
     govde += f'''
 <section class="bolum">
@@ -322,8 +333,8 @@ for il in ILCELER:
   </div>
 </section>
 ''' + cta(f"{yer} poşet ve ambalaj siparişi", "Ürünü ve adedi yazın, teslimat gününü birlikte planlayalım.", mesaj)
-    sayfa(il["slug"] + "-poset-ambalaj.html", f"{ad} Poşet, Bez Çanta ve Ambalaj | Umut Ambalaj Mersin",
-          f"{yer} baskılı ve baskısız poşet, bez çanta, kraft torba ve ambalaj malzemeleri. {ad} için numune imkânı ve ücretsiz teslimat. 0552 018 50 32", govde, sss_ld(sorular))
+    sayfa(il["slug"] + "-poset-ambalaj.html", f"{ad} Poşet ve Ambalaj | Umut Ambalaj Mersin",
+          f"{yer} baskılı ve baskısız poşet ve ambalaj malzemeleri. {ad} için numune imkânı ve ücretsiz teslimat. 0552 018 50 32", govde, sss_ld(sorular))
 
 # ------------------------------------------------------------------ HİZMET BÖLGELERİ
 bk = "".join(f'<a class="bolge-kart" href="{il["slug"]}-poset-ambalaj.html"><h3><svg viewBox="0 0 24 24"><use href="#i-konum"/></svg> {il["ad"]}</h3><p>{il["ozet"]}</p><span>{il["ad"]} sayfası →</span></a>' for il in ILCELER)
@@ -344,7 +355,7 @@ govde += f'''
 </section>
 ''' + cta("İlçenize teslimatı hemen planlayalım", "İlçenizi ve ihtiyacınızı yazmanız yeterli.", m)
 sayfa("hizmet-bolgeleri.html", "Hizmet Bölgeleri: Mersin ve İlçeleri Poşet, Ambalaj Sevkiyatı | Umut Ambalaj",
-      "Yenişehir, Mezitli, Toroslar, Akdeniz, Tarsus, Erdemli, Silifke ve diğer Mersin ilçelerine poşet, bez çanta ve ambalaj sevkiyatı. Ücretsiz teslimat.", govde)
+      "Yenişehir, Mezitli, Toroslar, Akdeniz, Tarsus, Erdemli, Silifke ve diğer Mersin ilçelerine poşet ve ambalaj sevkiyatı. Ücretsiz teslimat.", govde)
 
 # ------------------------------------------------------------------ NUMUNE & TESLİMAT
 nm = "Merhaba, Mersin içi numune talebinde bulunmak istiyorum."
@@ -375,7 +386,7 @@ govde += f'''
 </section>
 ''' + cta("Numune talebiniz mi var?", "Hangi ürünle ilgilendiğinizi yazın, hemen dönüş yapalım.", nm)
 sayfa("numune-teslimat.html", "Numune ve Ücretsiz Teslimat | Umut Poşet Bez Çanta ve Ambalaj Mersin",
-      "Mersin içinde poşet, bez çanta ve ambalaj ürünlerinde numune imkânı ve ücretsiz teslimat. Sipariş adımları ve sık sorulan sorular.", govde, sss_ld(ns))
+      "Mersin içinde poşet ve ambalaj ürünlerinde numune imkânı ve ücretsiz teslimat. Sipariş adımları ve sık sorulan sorular.", govde, sss_ld(ns))
 
 # ------------------------------------------------------------------ İLETİŞİM
 HARITA_Q = "E%C4%9Fri%C3%A7am%20Mah.%202270%20Sk.%20No%3A2%20Yeni%C5%9Fehir%20Mersin"
@@ -413,7 +424,7 @@ sayfa("iletisim.html", "İletişim | Umut Poşet Bez Çanta ve Ambalaj, Yenişeh
 
 # ------------------------------------------------------------------ SITEMAP + ROBOTS
 import glob
-sayfalar = ["index.html"] + sorted(f for f in (os.path.basename(x) for x in glob.glob(os.path.join(KOK, "*.html"))) if f != "index.html")
+sayfalar = ["index.html"] + sorted(f for f in (os.path.basename(x) for x in glob.glob(os.path.join(KOK, "*.html"))) if f != "index.html" and f not in YONLENDIR)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for f in sayfalar:
     sm += "  <url><loc>" + ALAN + ("" if f == "index.html" else f) + "</loc></url>\n"
