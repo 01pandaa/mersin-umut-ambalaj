@@ -573,3 +573,6 @@ html{scroll-padding-top:140px}
 @media (max-width:640px){.ust-tel span{display:none}}
 .hizli .logo-yazi{display:none}
 @media (max-width:640px){.urun-ic .urun-btn .btn{font-size:.78rem;padding:.6em .3em}.urun-ic .urun-btn .btn svg{display:none}}
+
+/* Slaytta 3 görsel: büyük solda, iki küçük sağda alt alta */
+.slayt-gorsel:has(.gorsel:nth-child(3)):not(:has(.gorsel:nth-child(4))){grid-template-rows:1fr 1fr}

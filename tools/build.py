@@ -19,7 +19,7 @@ ADIMLAR = arasi('<ol class="adimlar">', "</ol>", True)
 KARTLAR = re.findall(r'<article class="kart">.*?</article>', idx, re.S)
 
 ALAN = "https://www.umutambalajmersin.com/"  # sitenin yayınlandığı alan adı
-SURUM = "7"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
+SURUM = "8"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
 TEL = "tel:+905520185032"
 TELG = "0552 018 50 32"
 e = html.escape
