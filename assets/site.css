@@ -339,9 +339,10 @@ ul,ol{margin:0;padding:0;list-style:none}
   .alt .kap{grid-template-columns:1fr}
 }
 
-/* ===== Tasarım & dijital pazarlama imzası (footer en alt satır) ===== */
-.imza{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 28px;padding-right:200px;margin-top:-18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06);font-size:.8rem;line-height:1.5;color:#64748B}
-.imza strong{color:#94A3B8;font-weight:600}
-.imza a{color:#CBD5E1;font-weight:600;text-decoration:underline;text-decoration-color:rgba(250,204,21,.45);text-underline-offset:3px}
-.imza a:hover{color:var(--sari)}
-@media (max-width:640px){.imza{flex-direction:column;align-items:center;text-align:center;padding-right:0}}
+/* ===== Tasarım & dijital pazarlama imzası (footer en alt satır, açık zeminli bant) ===== */
+.alt{padding-bottom:150px}
+.imza{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;margin-top:-14px;padding:12px 18px;background:#F1F5F9;border-radius:12px;font-size:.8rem;line-height:1.5;color:#475569}
+.imza strong{color:#0F172A;font-weight:700}
+.imza a{color:#0F172A;font-weight:700;text-decoration:underline;text-decoration-color:#EAB308;text-decoration-thickness:2px;text-underline-offset:3px}
+.alt .imza a:hover{color:#A16207}
+@media (max-width:640px){.imza{flex-direction:column;align-items:center;text-align:center}}
