@@ -13,12 +13,13 @@ def arasi(bas, son, dahil_son=False):
 
 SPRITE = arasi("<!-- SVG ikon seti -->", "<!-- 1. ÜST MENÜ -->")
 UST = arasi("<!-- 1. ÜST MENÜ -->", "<main>")
-ALT = arasi('<footer class="alt">', '<script src="assets/site.js">')
+ALT = arasi('<footer class="alt">', '<script src="assets/site.js')
 FORM = arasi('<form class="form"', "</form>", True)
 ADIMLAR = arasi('<ol class="adimlar">', "</ol>", True)
 KARTLAR = re.findall(r'<article class="kart">.*?</article>', idx, re.S)
 
 ALAN = "https://www.umutambalajmersin.com/"  # sitenin yayınlandığı alan adı
+SURUM = "3"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
 TEL = "tel:+905520185032"
 TELG = "0552 018 50 32"
 e = html.escape
@@ -67,7 +68,7 @@ def sayfa(dosya, baslik, aciklama, govde, ek_head=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="{ALAN}{dosya}">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={SURUM}">
 {ek_head}
 </head>
 <body>
@@ -76,7 +77,7 @@ def sayfa(dosya, baslik, aciklama, govde, ek_head=""):
 {govde}
 </main>
 
-{ALT}<script src="assets/site.js"></script>
+{ALT}<script src="assets/site.js?v={SURUM}"></script>
 </body>
 </html>
 '''
