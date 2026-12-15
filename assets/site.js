@@ -63,6 +63,109 @@ var AYAR = {
     if (e.target.tagName === "A") { menu.classList.remove("acik"); dugme.setAttribute("aria-expanded", "false"); }
   });
 
+  // Mega menü (Tüm Ürünler): tıklayınca aç/kapat, dışarı tıklayınca kapat
+  var mega = document.getElementById("mega"), megaDugme = document.getElementById("megaDugme");
+  if (mega && megaDugme) {
+    megaDugme.addEventListener("click", function () {
+      var acik = mega.classList.toggle("acik");
+      megaDugme.setAttribute("aria-expanded", acik);
+    });
+    document.addEventListener("click", function (e) {
+      if (!mega.contains(e.target)) { mega.classList.remove("acik"); megaDugme.setAttribute("aria-expanded", "false"); }
+    });
+  }
+
+  // Mobilde aşağı kaydırınca arama satırını gizle (üst menü yer kaplamasın)
+  window.addEventListener("scroll", function () {
+    document.body.classList.toggle("kaydi", window.scrollY > 140);
+  }, { passive: true });
+
+  // Ürün arama kutusu
+  var aramaForm = document.getElementById("aramaForm"), aramaGir = document.getElementById("aramaGir"), aramaSonuc = document.getElementById("aramaSonuc");
+  function sade(t) {
+    return t.toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ö/g, "o").replace(/ü/g, "u").replace(/â/g, "a");
+  }
+  function aramaYap() {
+    var q = sade(aramaGir.value.trim()), veri = window.URUN_VERI || [];
+    if (!q) { aramaSonuc.hidden = true; aramaGir.setAttribute("aria-expanded", "false"); return []; }
+    var kelimeler = q.split(/\s+/);
+    var bulunan = veri.filter(function (u) { var h = sade(u.ara); return kelimeler.every(function (k) { return h.indexOf(k) > -1; }); }).slice(0, 8);
+    aramaSonuc.innerHTML = "";
+    if (!bulunan.length) {
+      var li = document.createElement("li"); li.className = "bos";
+      li.textContent = "Sonuç bulunamadı. WhatsApp'tan sorabilirsiniz.";
+      aramaSonuc.appendChild(li);
+    }
+    bulunan.forEach(function (u) {
+      var li = document.createElement("li"), a = document.createElement("a"), k = document.createElement("small");
+      a.href = u.url; a.textContent = u.ad; k.textContent = u.kat; a.appendChild(k); li.appendChild(a); aramaSonuc.appendChild(li);
+    });
+    aramaSonuc.hidden = false; aramaGir.setAttribute("aria-expanded", "true");
+    return bulunan;
+  }
+  if (aramaForm) {
+    aramaGir.addEventListener("input", aramaYap);
+    aramaGir.addEventListener("focus", aramaYap);
+    aramaForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var b = aramaYap();
+      if (b.length) location.href = b[0].url;
+    });
+    document.addEventListener("click", function (e) { if (!aramaForm.contains(e.target)) aramaSonuc.hidden = true; });
+    aramaGir.addEventListener("keydown", function (e) { if (e.key === "Escape") { aramaSonuc.hidden = true; aramaGir.blur(); } });
+  }
+
+  // Kayan vitrin (hero slider): 4,5 sn'de bir, oklar, noktalar, klavye ve dokunmatik kaydırma
+  var slaytKutu = document.getElementById("slaytlar");
+  if (slaytKutu) {
+    var slaytlar = slaytKutu.querySelectorAll(".slayt"), nokta = document.getElementById("slaytNokta"), simdiki = 0, zamanlayici = null;
+    var azHareket = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function git(n) {
+      simdiki = (n + slaytlar.length) % slaytlar.length;
+      slaytlar.forEach(function (s, i) { s.classList.toggle("aktif", i === simdiki); s.setAttribute("aria-hidden", i !== simdiki); });
+      nokta.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-current", i === simdiki); });
+    }
+    function baslat() { if (azHareket) return; durdur(); zamanlayici = setInterval(function () { git(simdiki + 1); }, 4500); }
+    function durdur() { if (zamanlayici) clearInterval(zamanlayici); zamanlayici = null; }
+    slaytlar.forEach(function (_, i) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", (i + 1) + ". slayt");
+      b.addEventListener("click", function () { git(i); baslat(); }); nokta.appendChild(b);
+    });
+    document.getElementById("slaytOnceki").addEventListener("click", function () { git(simdiki - 1); baslat(); });
+    document.getElementById("slaytSonraki").addEventListener("click", function () { git(simdiki + 1); baslat(); });
+    var slider = slaytKutu.parentNode, x0 = null, y0 = null;
+    slider.addEventListener("mouseenter", durdur); slider.addEventListener("mouseleave", baslat);
+    slider.addEventListener("focusin", durdur); slider.addEventListener("focusout", baslat);
+    slider.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; durdur(); }, { passive: true });
+    slider.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) git(simdiki + (dx < 0 ? 1 : -1));
+      x0 = null; baslat();
+    }, { passive: true });
+    slider.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { git(simdiki - 1); baslat(); }
+      if (e.key === "ArrowRight") { git(simdiki + 1); baslat(); }
+    });
+    document.addEventListener("visibilitychange", function () { document.hidden ? durdur() : baslat(); });
+    git(0); baslat();
+  }
+
+  // Ürün vitrini sekmeleri (filtre)
+  var vitrin = document.getElementById("vitrin");
+  if (vitrin) {
+    var sekmeler = document.querySelectorAll(".sekmeler button");
+    sekmeler.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var f = btn.dataset.filtre;
+        sekmeler.forEach(function (b) { b.setAttribute("aria-selected", b === btn); });
+        vitrin.querySelectorAll(".urun").forEach(function (u) {
+          u.hidden = (" " + u.dataset.sek + " ").indexOf(" " + f + " ") === -1;
+        });
+      });
+    });
+  }
+
   // Hızlı teklif formu -> WhatsApp
   var form = document.getElementById("teklifForm");
   var formNot = document.getElementById("formNot");
@@ -89,7 +192,7 @@ var AYAR = {
 
   // Menüde bulunulan sayfayı işaretle
   var sayfa = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".menu a").forEach(function (a) {
+  document.querySelectorAll(".katbar > .kap > a").forEach(function (a) {
     if (a.getAttribute("href") === sayfa) a.setAttribute("aria-current", "page");
   });
 

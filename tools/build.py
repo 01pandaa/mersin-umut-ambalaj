@@ -19,7 +19,7 @@ ADIMLAR = arasi('<ol class="adimlar">', "</ol>", True)
 KARTLAR = re.findall(r'<article class="kart">.*?</article>', idx, re.S)
 
 ALAN = "https://www.umutambalajmersin.com/"  # sitenin yayınlandığı alan adı
-SURUM = "6"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
+SURUM = "7"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
 TEL = "tel:+905520185032"
 TELG = "0552 018 50 32"
 e = html.escape
@@ -77,7 +77,8 @@ def sayfa(dosya, baslik, aciklama, govde, ek_head=""):
 {govde}
 </main>
 
-{ALT}<script src="assets/site.js?v={SURUM}"></script>
+{ALT}<script src="assets/urun-veri.js?v={SURUM}"></script>
+<script src="assets/site.js?v={SURUM}"></script>
 </body>
 </html>
 '''
@@ -120,47 +121,52 @@ ORTAK_SSS = [
     ("Fiyatı nasıl öğrenebilirim?", "Fiyat; ürüne, ölçüye, adede ve baskı olup olmamasına göre değişir. İhtiyacınızı WhatsApp'tan yazın veya <strong>0552 018 50 32</strong>'yi arayın, net fiyatı hemen iletelim."),
 ]
 
-# Katalog: 3 kategori. Ürün eklemek/çıkarmak için ilgili "urunler" listesini düzenleyin.
-# Ürün: (ad, açıklama, görsel). Görsel: ("foto", "gorseller/dosya.jpg") ya da
-# ("cizim", sembol, zemin, [renkler], logo_yazisi) -> temsili çizim.
+# Katalog: 3 kategori, 14 ürün. Ürün eklemek/çıkarmak için ilgili "urunler" listesini düzenleyin.
+# g (görsel): ("foto", "gorseller/dosya.jpg") ya da ("cizim", sembol, zemin, [renkler], logo_yazisi) -> temsili çizim.
+# sek: ana sayfa vitrinindeki filtre sekmeleri (baskisiz / baskili / gida), one: "Öne Çıkanlar" sekmesi.
 BOYUT = "Mini, küçük, orta ve büyük boyutlarda."
+BOYLAR = ["Mini", "Küçük", "Orta", "Büyük"]
+def U(slug, ad, acik, g, kul, olcu=(), sek=(), one=False):
+    return dict(slug=slug, ad=ad, acik=acik, g=g, kul=list(kul), olcu=list(olcu), sek=list(sek), one=one)
 URUNLER = [
- dict(slug="posetler", ad="Poşetler", kisa="Poşetler", ikon="u-atlet",
+ dict(slug="posetler", ad="Poşetler", kisa="Poşetler", ikon="u-atlet", rozet="Baskısız",
   title="Mersin Poşet: Hışır, Beyaz, Siyah, Renkli Poşet ve Çerez Torbası | Umut Ambalaj",
   desc="Mersin'de hışır poşet, renkli hışır poşet, beyaz, siyah ve renkli poşet, çerez torbası. Mini, küçük, orta ve büyük boy. Mersin içi elden teslimat.",
   giris="Market, manav, fırın ve her türlü esnaf için baskısız poşetler. Hepsi mini, küçük, orta ve büyük boy seçenekleriyle; Mersin içinde elden teslim.",
   ozet="Günlük kullanım için baskısız poşetler; mini, küçük, orta ve büyük boy seçenekleriyle.",
   urunler=[
-   ("Hışır Poşet", BOYUT, ("cizim", "u-atlet", "sari", ["rgba(255,255,255,.88)"], "")),
-   ("Renkli Hışır Poşet", BOYUT, ("cizim", "u-atlet", "", ["#F472B6", "#38BDF8", "#FACC15"], "")),
-   ("Beyaz Poşet", BOYUT, ("foto", "gorseller/baskisiz-beyaz-poset.jpg")),
-   ("Siyah Poşet", BOYUT, ("foto", "gorseller/baskisiz-siyah-poset.jpg")),
-   ("Renkli Poşet", BOYUT, ("cizim", "u-atlet", "", ["#EF4444", "#22C55E", "#3B82F6"], "")),
-   ("Çerez Torbası", BOYUT, ("cizim", "u-torba", "sari", ["rgba(255,255,255,.9)"], "")),
+   U("hisir-poset", "Hışır Poşet", BOYUT, ("cizim", "u-atlet", "sari", ["rgba(255,255,255,.88)"], ""), ["Market", "Manav", "Pazar"], BOYLAR, ["baskisiz"], True),
+   U("renkli-hisir-poset", "Renkli Hışır Poşet", BOYUT, ("cizim", "u-atlet", "", ["#F472B6", "#38BDF8", "#FACC15"], ""), ["Market", "Pazar", "Züccaciye"], BOYLAR, ["baskisiz"]),
+   U("beyaz-poset", "Beyaz Poşet", BOYUT, ("foto", "gorseller/baskisiz-beyaz-poset.jpg"), ["Market", "Fırın", "Eczane"], BOYLAR, ["baskisiz"], True),
+   U("siyah-poset", "Siyah Poşet", BOYUT, ("foto", "gorseller/baskisiz-siyah-poset.jpg"), ["Market", "Kasap", "Tuhafiye"], BOYLAR, ["baskisiz"], True),
+   U("renkli-poset", "Renkli Poşet", BOYUT, ("cizim", "u-atlet", "", ["#EF4444", "#22C55E", "#3B82F6"], ""), ["Butik", "Züccaciye", "Pazar"], BOYLAR, ["baskisiz"]),
+   U("cerez-torbasi", "Çerez Torbası", BOYUT, ("cizim", "u-torba", "sari", ["rgba(255,255,255,.9)"], ""), ["Kuruyemişçi", "Büfe", "Bakkal"], BOYLAR, ["baskisiz", "gida"]),
   ]),
- dict(slug="baskili-posetler", ad="Baskılı Poşetler", kisa="Baskılı Poşetler", ikon="u-magaza",
+ dict(slug="baskili-posetler", ad="Baskılı Poşetler", kisa="Baskılı Poşetler", ikon="u-magaza", rozet="Baskılı",
   title="Mersin Baskılı Poşet: Atlet, Mağaza, Baklava Poşeti | Umut Ambalaj",
   desc="Mersin'de firma logolu baskılı atlet poşet, baskılı mağaza poşeti, kulplu baskılı baklava poşeti ve gülen yüz baskılı poşet. Mersin içi elden teslimat.",
   giris="Logonuz, işletme adınız ve telefonunuzla size özel baskılı poşetler. Tasarım çalışmasından baskıya ve teslimata kadar tek muhatapla.",
   ozet="Firma logonuz ve bilgilerinizle size özel baskılı poşetler.",
   urunler=[
-   ("Baskılı Atlet Poşet", "Logonuz ve iletişim bilgilerinizle baskılı atlet poşet.", ("foto", "gorseller/baskili-poset-mutfak-namu.jpg")),
-   ("Baskılı Mağaza Poşeti", "Mağaza ve butikler için logo baskılı poşet.", ("cizim", "u-magaza", "sari", ["#0F172A"], "LOGONUZ")),
-   ("Baskılı Baklava Poşeti (Kulplu)", "Tatlıcı ve baklavacılar için kulplu, baskılı poşet.", ("cizim", "u-kulplu", "", ["#0F172A"], "LOGONUZ")),
-   ("Gülen Yüz Baskılı Poşet", "Hazır gülen yüz baskılı poşet.", ("cizim", "u-gulen", "koyu", [""], "")),
+   U("baskili-atlet-poset", "Baskılı Atlet Poşet", "Logonuz ve iletişim bilgilerinizle baskılı atlet poşet.", ("foto", "gorseller/baskili-poset-mutfak-namu.jpg"), ["Restoran", "Fırın", "Kuruyemişçi"], ["24×45 cm", "28×50 cm", "Özel ölçü"], ["baskili"], True),
+   U("baskili-magaza-poseti", "Baskılı Mağaza Poşeti", "Mağaza ve butikler için logo baskılı poşet.", ("cizim", "u-magaza", "sari", ["#0F172A"], "LOGONUZ"), ["Butik", "Giyim", "Kozmetik"], ["Ölçü isteğe göre"], ["baskili"], True),
+   U("baskili-baklava-poseti", "Baskılı Baklava Poşeti (Kulplu)", "Tatlıcı ve baklavacılar için kulplu, baskılı poşet.", ("cizim", "u-kulplu", "", ["#0F172A"], "LOGONUZ"), ["Tatlıcı", "Baklavacı", "Pastane"], ["Ölçü isteğe göre"], ["baskili", "gida"]),
+   U("gulen-yuz-baskili-poset", "Gülen Yüz Baskılı Poşet", "Hazır gülen yüz baskılı poşet.", ("cizim", "u-gulen", "koyu", [""], ""), ["Market", "Büfe", "Bakkal"], [], ["baskili"]),
   ]),
- dict(slug="ambalaj-malzemeleri", ad="Ambalaj Malzemeleri", kisa="Ambalaj Malzemeleri", ikon="u-kap",
+ dict(slug="ambalaj-malzemeleri", ad="Ambalaj Malzemeleri", kisa="Ambalaj Malzemeleri", ikon="u-kap", rozet="Gıda & Paket Servis",
   title="Mersin Ambalaj Malzemeleri: Sızdırmaz Kap, Köpük Tabak, Ekmek Kâğıdı, Streç | Umut Ambalaj",
   desc="Mersin'de sızdırmaz kaplar, köpük tabaklar, ekmek kâğıdı ve streç. Restoran, fırın, market ve paket servis için. Mersin içi elden teslimat.",
   giris="Restoran, lokanta, fırın, market ve paket servis yapan işletmelerin her gün kullandığı ambalaj malzemeleri; Mersin içinde elden teslim.",
   ozet="Gıda işletmeleri ve paket servis için günlük ambalaj malzemeleri.",
   urunler=[
-   ("Sızdırmaz Kaplar", "Paket servis ve gıda saklama için.", ("cizim", "u-kap", "sari", ["#FFFFFF"], "")),
-   ("Köpük Tabaklar", "Gıda sunumu ve paketleme için.", ("cizim", "u-tabak", "koyu", ["#FFFFFF"], "")),
-   ("Ekmek Kâğıdı", "Fırın ve unlu mamul paketleme için.", ("cizim", "u-kagit", "", ["#D6B98C"], "")),
-   ("Streç", "Gıda ve ürün sarımı için.", ("cizim", "u-strec", "sari", ["rgba(255,255,255,.92)"], "")),
+   U("sizdirmaz-kaplar", "Sızdırmaz Kaplar", "Paket servis ve gıda saklama için.", ("cizim", "u-kap", "sari", ["#FFFFFF"], ""), ["Restoran", "Lokanta", "Paket servis"], [], ["gida"], True),
+   U("kopuk-tabaklar", "Köpük Tabaklar", "Gıda sunumu ve paketleme için.", ("cizim", "u-tabak", "koyu", ["#FFFFFF"], ""), ["Kasap", "Market", "Tatlıcı"], [], ["gida"]),
+   U("ekmek-kagidi", "Ekmek Kâğıdı", "Fırın ve unlu mamul paketleme için.", ("cizim", "u-kagit", "", ["#D6B98C"], ""), ["Fırın", "Lokanta", "Büfe"], [], ["gida"]),
+   U("strec", "Streç", "Gıda ve ürün sarımı için.", ("cizim", "u-strec", "sari", ["rgba(255,255,255,.92)"], ""), ["Market", "Kasap", "Restoran"], [], ["gida"]),
   ]),
 ]
+TUM = [(u, k) for k in URUNLER for u in k["urunler"]]
+BUL = {u["slug"]: (u, k) for u, k in TUM}
 # Eski ürün sayfaları -> yeni kategori sayfasına yönlendirme (eski bağlantılar ve reklam adresleri bozulmasın)
 YONLENDIR = {
  "atlet-magaza-posetleri.html": "posetler.html",
@@ -170,28 +176,86 @@ YONLENDIR = {
  "kilitli-poset-balonlu-naylon.html": "posetler.html",
  "bez-canta.html": "urunler.html",
 }
+# Ana sayfa: hızlı kategori şeridi ve sektör kutuları
+HIZLI = ["hisir-poset", "beyaz-poset", "siyah-poset", "renkli-poset", "baskili-atlet-poset", "baskili-baklava-poseti", "sizdirmaz-kaplar", "strec"]
+SEKTORLER = [
+ ("Market & Manav", "Günlük satışın vazgeçilmezi poşetler.", ["hisir-poset", "beyaz-poset", "siyah-poset", "strec"]),
+ ("Restoran & Kafe", "Paket servis ve mutfak için.", ["sizdirmaz-kaplar", "baskili-atlet-poset", "strec", "kopuk-tabaklar"]),
+ ("Fırın & Pastane", "Tezgâhtan müşteriye temiz sunum.", ["ekmek-kagidi", "beyaz-poset", "baskili-atlet-poset"]),
+ ("Butik & Giyim", "Markanızı taşıyan poşetler.", ["baskili-magaza-poseti", "renkli-poset", "siyah-poset"]),
+ ("Tatlıcı & Baklavacı", "Kutuya uygun kulplu poşetler.", ["baskili-baklava-poseti", "kopuk-tabaklar", "strec"]),
+ ("Kuruyemişçi & Büfe", "Tartıdan çıkan ürüne hazır torbalar.", ["cerez-torbasi", "baskili-atlet-poset", "hisir-poset"]),
+]
 
-def urun_karti(u):
-    ad, acik, g = u
+def urun_gorsel(u, etiket=True):
+    g = u["g"]
     if g[0] == "foto":
-        gorsel = f'<div class="urun-gorsel"><img src="{g[1]}" alt="{e(ad)}" loading="lazy"></div>'
-    else:
-        _, sembol, zemin, renkler, logo = g
-        cls = ["", "s2", "s3"]
-        sv = "".join(f'<svg class="{cls[i]}" viewBox="0 0 100 120" aria-hidden="true"' + (f' style="color:{r}"' if r else "") + f'><use href="#{sembol}"/></svg>' for i, r in enumerate(renkler))
-        lg = f'<span class="logo-yazi">{logo}</span>' if logo else ""
-        gorsel = f'<div class="urun-gorsel {zemin}" role="img" aria-label="{e(ad)} (temsili çizim)">{sv}{lg}<span class="temsili">Temsili çizim</span></div>'
-    m = f"Merhaba, {ad} hakkında bilgi ve fiyat almak istiyorum."
-    return f'<article class="urun">{gorsel}<div class="urun-ic"><h4>{e(ad)}</h4><p>{e(acik)}</p>' + wa(m, "WhatsApp'ta Sor", "btn btn-wa btn-kucuk") + '</div></article>'
+        return '<div class="urun-gorsel"><img src="' + g[1] + '" alt="' + e(u["ad"]) + '" loading="lazy"></div>'
+    _, sembol, zemin, renkler, logo = g
+    cls = ["", "s2", "s3"]
+    sv = "".join('<svg class="' + cls[i] + '" viewBox="0 0 100 120" aria-hidden="true"' + ((' style="color:' + r + '"') if r else "") + '><use href="#' + sembol + '"/></svg>' for i, r in enumerate(renkler))
+    lg = ('<span class="logo-yazi">' + logo + '</span>') if logo else ""
+    tm = '<span class="temsili">Temsili çizim</span>' if etiket else ""
+    return '<div class="urun-gorsel ' + zemin + '" role="img" aria-label="' + e(u["ad"]) + ' (temsili çizim)">' + sv + lg + tm + '</div>'
+
+def urun_karti(u, k, detay=True):
+    m = "Merhaba, " + u["ad"] + " için fiyat ve numune bilgisi almak istiyorum."
+    kul = '<ul class="kullanim">' + "".join("<li>" + e(x) + "</li>" for x in u["kul"]) + "</ul>"
+    olcu = ('<div class="olculer" aria-label="Boyut seçenekleri">' + "".join("<span>" + e(x) + "</span>" for x in u["olcu"]) + "</div>") if u["olcu"] else ""
+    sek = " ".join(["tumu"] + u["sek"] + (["one"] if u["one"] else []))
+    dty = ('<a class="btn btn-acik btn-kucuk" href="' + k["slug"] + '.html#' + u["slug"] + '">Detaylar</a>') if detay else ""
+    return ('<article class="urun" id="' + u["slug"] + '" data-sek="' + sek + '"><span class="urun-rozet r-' + k["slug"] + '">' + e(k["rozet"]) + '</span>' + urun_gorsel(u) +
+            '<div class="urun-ic"><h4>' + e(u["ad"]) + '</h4><p>' + e(u["acik"]) + '</p>' + kul + olcu +
+            '<div class="urun-btn">' + wa(m, "Fiyat / Numune İste", "btn btn-wa btn-kucuk") + dty + '</div></div></article>')
 
 def kategori_blok(k, link=True):
     tumu = ('<a class="tumu" href="' + k["slug"] + '.html">' + e(k["ad"]) + ' sayfası →</a>') if link else ""
-    kartlar = "".join(urun_karti(u) for u in k["urunler"])
-    return ('<div class="kategori" id="' + k["slug"] + '">\n      <div class="kategori-bas"><h3>' + e(k["ad"]) + '</h3>' + tumu + '<p>' + k["ozet"] + '</p></div>\n'
+    kartlar = "".join(urun_karti(u, k, link) for u in k["urunler"])
+    return ('<div class="kategori" id="kat-' + k["slug"] + '">\n      <div class="kategori-bas"><h3>' + e(k["ad"]) + '</h3>' + tumu + '<p>' + k["ozet"] + '</p></div>\n'
             '      <div class="urun-izgara">' + kartlar + '</div>\n    </div>')
 
 BASKI_ADIM = [("Logonuzu ve isteğinizi iletin", "WhatsApp'tan logo, yazılar, ölçü ve adet bilgisini gönderin."), ("Tasarım çalışmasını görün", "Baskı ölçüsüne göre hazırlanan çalışmayı inceleyin."), ("Onaylayın, baskıya girsin", "Beğendiğiniz tasarım üretime alınır."), ("Elden teslim alın", "Siparişiniz Mersin içindeki adresinize getirilir.")]
 BASKI_GALERI = [("ornek1", "Restoran için logo baskılı atlet poşet", "Restoran Poşeti", 0), ("ornek2", "Unlu mamuller için baskılı poşet", "Fırın & Unlu Mamuller", 0), ("ornek3", "Kuruyemişçi için baskılı poşet", "Kuruyemişçi Poşeti", 0), ("ornek4", "Paketlenmiş, teslimata hazır baskılı poşetler", "Teslimata Hazır", 0), ("ornek5", "Kozmetik mağazası için poşet baskı tasarımı", "Tasarım Çalışması", 1), ("ornek6", "Restoran için poşet baskı tasarımı", "Tasarım Çalışması", 1), ("ornek7", "Pasta fırın için üç tasarım seçeneği", "3 Tasarım Seçeneği", 1)]
+
+# ------------------------------------------------------------------ ANA SAYFAYA YAZILAN BLOKLAR (index.html)
+def _yerlestir(metin, ad, icerik):
+    a = "<!-- " + ad + ":BAS -->"; b = "<!-- " + ad + ":SON -->"
+    i = metin.index(a) + len(a); j = metin.index(b)
+    return metin[:i] + "\n" + icerik + "\n" + metin[j:]
+
+_mega = '<div class="mega-panel" id="megaPanel">' + "".join(
+    '<div><a class="mega-bas" href="' + k["slug"] + '.html">' + e(k["ad"]) + '</a>' + "".join('<a href="' + k["slug"] + '.html#' + u["slug"] + '">' + e(u["ad"]) + '</a>' for u in k["urunler"]) + '</div>' for k in URUNLER) + '</div>'
+_hizli = '<div class="hizli-izgara">' + "".join(
+    '<a class="hizli" href="' + BUL[s][1]["slug"] + '.html#' + s + '">' + urun_gorsel(BUL[s][0], False) + '<span>' + e(BUL[s][0]["ad"].replace(" (Kulplu)", "")) + '</span></a>' for s in HIZLI) + '</div>'
+_sekmeler = [("tumu", "Tümü"), ("one", "Öne Çıkanlar"), ("baskisiz", "Baskısız Poşetler"), ("baskili", "Baskılı Ürünler"), ("gida", "Gıda & Paket Servis")]
+_vitrin = ('<section class="bolum" id="urunler">\n  <div class="kap">\n    <div class="baslik">\n      <span class="ust-etiket">Ürün Vitrini</span>\n'
+           '      <h2>Poşetten ambalaja, işletmenizin tüm ihtiyacı tek tedarikçide</h2>\n'
+           "      <p>Sekmelerden ürün grubunu seçin; boyut, adet ve fiyat için kartın altındaki butondan WhatsApp'tan yazın.</p>\n    </div>\n"
+           '    <div class="sekmeler" role="tablist" aria-label="Ürün filtresi">' + "".join(
+               '<button type="button" role="tab" data-filtre="' + a + '" aria-selected="' + ("true" if a == "tumu" else "false") + '">' + b + '</button>' for a, b in _sekmeler) + '</div>\n'
+           '    <div class="urun-izgara vitrin" id="vitrin">' + "".join(urun_karti(u, k) for u, k in TUM) + '</div>\n'
+           '    <p class="vitrin-alt"><a class="btn btn-koyu" href="urunler.html">Tüm ürünleri kategorilere göre gör →</a></p>\n  </div>\n</section>')
+_sektor = '<div class="sektorler">' + "".join(
+    '<div class="sektor"><h3>' + e(ad) + '</h3><p>' + e(ac) + '</p><ul>' + "".join('<li><a href="' + BUL[s][1]["slug"] + '.html#' + s + '">' + e(BUL[s][0]["ad"]) + '</a></li>' for s in ss) + '</ul>' +
+    wa("Merhaba, " + ad + " işletmem için poşet / ambalaj teklifi almak istiyorum.", "Bu sektör için teklif al", "btn btn-wa btn-kucuk") + '</div>' for ad, ac, ss in SEKTORLER) + '</div>'
+
+_ana = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
+for _ad, _ic in [("MEGA", _mega), ("HIZLI", _hizli), ("KATALOG", _vitrin), ("SEKTOR", _sektor)]:
+    _ana = _yerlestir(_ana, _ad, _ic)
+open(os.path.join(KOK, "index.html"), "w", encoding="utf-8").write(_ana)
+print("güncellendi: index.html (mega menü, hızlı kategoriler, vitrin, sektörler)")
+# Ortak parçaları güncel index.html'den yeniden al
+idx = _ana
+SPRITE = arasi("<!-- SVG ikon seti -->", "<!-- 1. ÜST MENÜ -->")
+UST = arasi("<!-- 1. ÜST MENÜ -->", "<main>")
+ALT = arasi('<footer class="alt">', '<script src="assets/urun-veri.js')
+FORM = arasi('<form class="form"', "</form>", True)
+ADIMLAR = arasi('<ol class="adimlar">', "</ol>", True)
+# Arama kutusu için ürün verisi
+_veri = [dict(ad=u["ad"], kat=k["ad"], url=k["slug"] + ".html#" + u["slug"], ara=" ".join([u["ad"], k["ad"]] + u["kul"])) for u, k in TUM]
+_veri += [dict(ad=k["ad"], kat="Kategori", url=k["slug"] + ".html", ara=k["ad"]) for k in URUNLER]
+open(os.path.join(KOK, "assets", "urun-veri.js"), "w", encoding="utf-8").write("/* tools/build.py tarafından üretilir */\nwindow.URUN_VERI = " + json.dumps(_veri, ensure_ascii=False) + ";\n")
+
 
 ILCELER = [
  dict(slug="yenisehir", ad="Yenişehir", ek="'de", ozet="Adresimizin bulunduğu ilçe; numune ve teslimatta kapı komşunuzuz.",
@@ -280,16 +344,6 @@ govde += '\n<section class="bolum"><div class="kap">\n    ' + katalog + '\n</div
 govde += cta("Aradığınız ürünü bulamadınız mı?", "Listede olmayan poşet ve ambalaj ürünleri için de bize yazın.", "Merhaba, sitenizde göremediğim bir ürün hakkında bilgi almak istiyorum: ")
 sayfa("urunler.html", "Ürünler: Poşet, Baskılı Poşet ve Ambalaj Malzemeleri | Umut Ambalaj Mersin",
       "Mersin'de hışır, beyaz, siyah ve renkli poşet, çerez torbası, baskılı atlet ve mağaza poşeti, baklava poşeti, sızdırmaz kap, köpük tabak, ekmek kâğıdı ve streç.", govde)
-
-# ------------------------------------------------------------------ ANA SAYFA KATALOĞU (index.html içine yazılır)
-ana_katalog = ('<section class="bolum" id="urunler">\n  <div class="kap">\n    <div class="baslik">\n      <span class="ust-etiket">Ürün Kataloğu</span>\n'
-               '      <h2>İşletmenizin ihtiyacı olan poşet ve ambalaj ürünleri tek adreste</h2>\n'
-               "      <p>Baskısız poşetler, logonuzla baskılı poşetler ve ambalaj malzemeleri. Boyut, adet ve fiyat için ürünün altındaki butondan WhatsApp'tan yazmanız yeterli.</p>\n"
-               '    </div>\n    ' + katalog + '\n  </div>\n</section>\n')
-ham = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
-b1 = ham.index("<!-- KATALOG:BAS -->") + len("<!-- KATALOG:BAS -->"); b2 = ham.index("<!-- KATALOG:SON -->")
-open(os.path.join(KOK, "index.html"), "w", encoding="utf-8").write(ham[:b1] + "\n" + ana_katalog + ham[b2:])
-print("güncellendi: index.html (katalog)")
 
 # ------------------------------------------------------------------ ESKİ ADRESLER -> YÖNLENDİRME
 for eski, yeni in YONLENDIR.items():

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://www.umutambalajmersin.com/ambalaj-malzemeleri.html">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Sipariş vermeden önce ürünü görebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Mersin içinde numune imkânımız var; ürünü yerinde inceleyip kalitesinden ve ölçüsünden emin olduktan sonra sipariş verebilirsiniz."}}, {"@type": "Question", "name": "Teslimat ücretli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Mersin içi teslimatlarımız ücretsizdir. Teslim günü ve saati için WhatsApp'tan ya da telefonla bilgi alabilirsiniz."}}, {"@type": "Question", "name": "Fiyatı nasıl öğrenebilirim?", "acceptedAnswer": {"@type": "Answer", "text": "Fiyat; ürüne, ölçüye, adede ve baskı olup olmamasına göre değişir. İhtiyacınızı WhatsApp'tan yazın veya 0552 018 50 32'yi arayın, net fiyatı hemen iletelim."}}]}</script>
 </head>
 <body>
@@ -45,12 +45,12 @@
 </svg>
 
 <!-- 1. ÜST MENÜ -->
-<!-- KAYAN DUYURU: metni değiştirmek için aşağıdaki dört span'ı aynı şekilde güncelleyin -->
-<div class="duyuru" role="note" aria-label="Mersin içi elden teslimat. Hemen arayarak veya WhatsApp üzerinden siparişinizi oluşturabilirsiniz.">
-  <div class="duyuru-ic"><span>Mersin içi elden teslimat <b>•</b> Hemen arayın veya WhatsApp'tan yazın, siparişinizi oluşturalım <b>•</b> 0552 018 50 32</span><span aria-hidden="true">Mersin içi elden teslimat <b>•</b> Hemen arayın veya WhatsApp'tan yazın, siparişinizi oluşturalım <b>•</b> 0552 018 50 32</span><span aria-hidden="true">Mersin içi elden teslimat <b>•</b> Hemen arayın veya WhatsApp'tan yazın, siparişinizi oluşturalım <b>•</b> 0552 018 50 32</span><span aria-hidden="true">Mersin içi elden teslimat <b>•</b> Hemen arayın veya WhatsApp'tan yazın, siparişinizi oluşturalım <b>•</b> 0552 018 50 32</span></div>
+<!-- KAYAN DUYURU: mesajları değiştirmek için iki gruptaki span'ları aynı şekilde güncelleyin -->
+<div class="duyuru" role="note" aria-label="Mersin merkez ve tüm ilçelere ücretsiz teslimat. Sipariş öncesi iş yerinizde numune gösterimi. Hızlı teklif: 0552 018 50 32">
+  <div class="duyuru-ic"><div class="duyuru-grup"><span>Mersin Merkez ve Tüm İlçelere Ücretsiz Teslimat</span><span>Sipariş Öncesi İş Yerinizde Yerinde Numune Gösterimi</span><span>Baskılı ve Baskısız Toptan Çözümler</span><span>Hızlı Teklif: 0552 018 50 32</span><span>Mersin İçi Elden Teslimat: Arayın veya WhatsApp'tan Yazın</span></div><div class="duyuru-grup" aria-hidden="true"><span>Mersin Merkez ve Tüm İlçelere Ücretsiz Teslimat</span><span>Sipariş Öncesi İş Yerinizde Yerinde Numune Gösterimi</span><span>Baskılı ve Baskısız Toptan Çözümler</span><span>Hızlı Teklif: 0552 018 50 32</span><span>Mersin İçi Elden Teslimat: Arayın veya WhatsApp'tan Yazın</span></div></div>
 </div>
 <header class="ust">
-  <div class="kap">
+  <div class="kap ust-1">
     <a href="index.html" class="marka" aria-label="Umut Poşet Bez Çanta ve Ambalaj - Ana Sayfa">
       <!-- LOGO: işaret aşağıdaki #i-logo sembolüdür; ayrı dosya olarak logo.svg ve favicon.svg de depoda. -->
       <svg class="marka-logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"/></svg>
@@ -59,25 +59,42 @@
         <span class="marka-alt">Mersin • Ücretsiz Teslimat</span>
       </span>
     </a>
-    <nav class="menu" id="menu" aria-label="Ana menü">
-      <a href="index.html">Ana Sayfa</a>
-      <a href="urunler.html">Ürünler</a>
-      <a href="hizmet-bolgeleri.html">Hizmet Bölgeleri</a>
-      <a href="numune-teslimat.html">Numune &amp; Teslimat</a>
-      <a href="iletisim.html">İletişim</a>
-    </nav>
+    <form class="arama" role="search" id="aramaForm" autocomplete="off">
+      <label class="gizli" for="aramaGir">Ürün ara</label>
+      <input id="aramaGir" type="search" placeholder="Ürün ara: hışır poşet, baskılı poşet, streç…" aria-controls="aramaSonuc" aria-expanded="false">
+      <button type="submit" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <ul class="arama-sonuc" id="aramaSonuc" hidden></ul>
+    </form>
     <div class="ust-aksiyon">
       <a class="ust-tel" href="tel:+905520185032" aria-label="Hemen ara: 0552 018 50 32">
-        <svg class="ikon"><use href="#i-tel"/></svg><span>0552 018 50 32</span>
+        <svg class="ikon"><use href="#i-tel"/></svg><span><small>Hemen Arayın</small>0552 018 50 32</span>
       </a>
-      <a class="btn btn-wa btn-kucuk ust-wa" data-wa="Merhaba, web sitenizden ulaşıyorum. Ürünleriniz hakkında bilgi almak istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp İletişim">
-        <svg class="ikon"><use href="#i-wa"/></svg><span>WhatsApp İletişim</span>
+      <a class="btn btn-wa btn-kucuk ust-wa" data-wa="Merhaba, web sitenizden ulaşıyorum. Hızlı teklif almak istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp Hızlı Teklif">
+        <svg class="ikon"><use href="#i-wa"/></svg><span>WhatsApp Hızlı Teklif</span>
       </a>
       <button class="menu-dugme" id="menuDugme" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
+  <nav class="katbar" id="menu" aria-label="Kategori menüsü">
+    <div class="kap">
+      <div class="mega" id="mega">
+        <button type="button" class="mega-dugme" id="megaDugme" aria-expanded="false" aria-controls="megaPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Tüm Ürünler <span aria-hidden="true">▾</span>
+        </button>
+        <!-- MEGA:BAS -->
+<div class="mega-panel" id="megaPanel"><div><a class="mega-bas" href="posetler.html">Poşetler</a><a href="posetler.html#hisir-poset">Hışır Poşet</a><a href="posetler.html#renkli-hisir-poset">Renkli Hışır Poşet</a><a href="posetler.html#beyaz-poset">Beyaz Poşet</a><a href="posetler.html#siyah-poset">Siyah Poşet</a><a href="posetler.html#renkli-poset">Renkli Poşet</a><a href="posetler.html#cerez-torbasi">Çerez Torbası</a></div><div><a class="mega-bas" href="baskili-posetler.html">Baskılı Poşetler</a><a href="baskili-posetler.html#baskili-atlet-poset">Baskılı Atlet Poşet</a><a href="baskili-posetler.html#baskili-magaza-poseti">Baskılı Mağaza Poşeti</a><a href="baskili-posetler.html#baskili-baklava-poseti">Baskılı Baklava Poşeti (Kulplu)</a><a href="baskili-posetler.html#gulen-yuz-baskili-poset">Gülen Yüz Baskılı Poşet</a></div><div><a class="mega-bas" href="ambalaj-malzemeleri.html">Ambalaj Malzemeleri</a><a href="ambalaj-malzemeleri.html#sizdirmaz-kaplar">Sızdırmaz Kaplar</a><a href="ambalaj-malzemeleri.html#kopuk-tabaklar">Köpük Tabaklar</a><a href="ambalaj-malzemeleri.html#ekmek-kagidi">Ekmek Kâğıdı</a><a href="ambalaj-malzemeleri.html#strec">Streç</a></div></div>
+<!-- MEGA:SON -->
+      </div>
+      <a href="posetler.html">Poşetler</a>
+      <a href="baskili-posetler.html">Baskılı Poşetler</a>
+      <a href="ambalaj-malzemeleri.html">Ambalaj Malzemeleri</a>
+      <a href="hizmet-bolgeleri.html">Hizmet Bölgeleri</a>
+      <a href="numune-teslimat.html">Numune &amp; Teslimat</a>
+      <a href="iletisim.html">İletişim</a>
+    </div>
+  </nav>
 </header>
 
 <main>
@@ -92,9 +109,9 @@
     
   </div>
 </section>
-<section class="bolum"><div class="kap"><div class="kategori" id="ambalaj-malzemeleri">
+<section class="bolum"><div class="kap"><div class="kategori" id="kat-ambalaj-malzemeleri">
       <div class="kategori-bas"><h3>Ambalaj Malzemeleri</h3><p>Gıda işletmeleri ve paket servis için günlük ambalaj malzemeleri.</p></div>
-      <div class="urun-izgara"><article class="urun"><div class="urun-gorsel sari" role="img" aria-label="Sızdırmaz Kaplar (temsili çizim)"><svg class="" viewBox="0 0 100 120" aria-hidden="true" style="color:#FFFFFF"><use href="#u-kap"/></svg><span class="temsili">Temsili çizim</span></div><div class="urun-ic"><h4>Sızdırmaz Kaplar</h4><p>Paket servis ve gıda saklama için.</p><a class="btn btn-wa btn-kucuk" data-wa="Merhaba, Sızdırmaz Kaplar hakkında bilgi ve fiyat almak istiyorum." target="_blank" rel="noopener"><svg class="ikon"><use href="#i-wa"/></svg> WhatsApp'ta Sor</a></div></article><article class="urun"><div class="urun-gorsel koyu" role="img" aria-label="Köpük Tabaklar (temsili çizim)"><svg class="" viewBox="0 0 100 120" aria-hidden="true" style="color:#FFFFFF"><use href="#u-tabak"/></svg><span class="temsili">Temsili çizim</span></div><div class="urun-ic"><h4>Köpük Tabaklar</h4><p>Gıda sunumu ve paketleme için.</p><a class="btn btn-wa btn-kucuk" data-wa="Merhaba, Köpük Tabaklar hakkında bilgi ve fiyat almak istiyorum." target="_blank" rel="noopener"><svg class="ikon"><use href="#i-wa"/></svg> WhatsApp'ta Sor</a></div></article><article class="urun"><div class="urun-gorsel " role="img" aria-label="Ekmek Kâğıdı (temsili çizim)"><svg class="" viewBox="0 0 100 120" aria-hidden="true" style="color:#D6B98C"><use href="#u-kagit"/></svg><span class="temsili">Temsili çizim</span></div><div class="urun-ic"><h4>Ekmek Kâğıdı</h4><p>Fırın ve unlu mamul paketleme için.</p><a class="btn btn-wa btn-kucuk" data-wa="Merhaba, Ekmek Kâğıdı hakkında bilgi ve fiyat almak istiyorum." target="_blank" rel="noopener"><svg class="ikon"><use href="#i-wa"/></svg> WhatsApp'ta Sor</a></div></article><article class="urun"><div class="urun-gorsel sari" role="img" aria-label="Streç (temsili çizim)"><svg class="" viewBox="0 0 100 120" aria-hidden="true" style="color:rgba(255,255,255,.92)"><use href="#u-strec"/></svg><span class="temsili">Temsili çizim</span></div><div class="urun-ic"><h4>Streç</h4><p>Gıda ve ürün sarımı için.</p><a class="btn btn-wa btn-kucuk" data-wa="Merhaba, Streç hakkında bilgi ve fiyat almak istiyorum." target="_blank" rel="noopener"><svg class="ikon"><use href="#i-wa"/></svg> WhatsApp'ta Sor</a></div></article></div>
+      <div class="urun-izgara"><article class="urun" id="sizdirmaz-kaplar" data-sek="tumu gida one"><span class="urun-rozet r-ambalaj-malzemeleri">Gıda &amp; Paket Servis</span><div class="urun-gorsel sari" role="img" aria-label="Sızdırmaz Kaplar (temsili çizim)"><svg class="" viewBox="0 0 100 120" aria-hidden="true" style="color:#FFFFFF"><use href="#u-kap"/></svg><span class="temsili">Temsili çizim</span></div><div class="urun-ic"><h4>Sızdırmaz Kaplar</h4><p>Paket servis ve gıda saklama için.</p><ul class="kullanim"><li>Restoran</li><li>Lokanta</li><li>Paket servis</li></ul><div class="urun-btn"><a class="btn btn-wa btn-kucuk" data-wa="Merhaba, Sızdırmaz Kaplar için fiyat ve numune bilgisi almak istiyorum." target="_blank" rel="noopener"><svg class="ikon"><use href="#i-wa"/></svg> Fiyat / Numune İste</a></div></div></article><article class="urun" id="kopuk-tabaklar" data-sek="tumu gida"><span class="urun-rozet r-ambalaj-malzemeleri">Gıda &amp; Paket Servis</span><div class="urun-gorsel koyu" role="img" aria-label="Köpük Tabaklar (temsili çizim)"><svg class="" viewBox="0 0 100 120" aria-hidden="true" style="color:#FFFFFF"><use href="#u-tabak"/></svg><span class="temsili">Temsili çizim</span></div><div class="urun-ic"><h4>Köpük Tabaklar</h4><p>Gıda sunumu ve paketleme için.</p><ul class="kullanim"><li>Kasap</li><li>Market</li><li>Tatlıcı</li></ul><div class="urun-btn"><a class="btn btn-wa btn-kucuk" data-wa="Merhaba, Köpük Tabaklar için fiyat ve numune bilgisi almak istiyorum." target="_blank" rel="noopener"><svg class="ikon"><use href="#i-wa"/></svg> Fiyat / Numune İste</a></div></div></article><article class="urun" id="ekmek-kagidi" data-sek="tumu gida"><span class="urun-rozet r-ambalaj-malzemeleri">Gıda &amp; Paket Servis</span><div class="urun-gorsel " role="img" aria-label="Ekmek Kâğıdı (temsili çizim)"><svg class="" viewBox="0 0 100 120" aria-hidden="true" style="color:#D6B98C"><use href="#u-kagit"/></svg><span class="temsili">Temsili çizim</span></div><div class="urun-ic"><h4>Ekmek Kâğıdı</h4><p>Fırın ve unlu mamul paketleme için.</p><ul class="kullanim"><li>Fırın</li><li>Lokanta</li><li>Büfe</li></ul><div class="urun-btn"><a class="btn btn-wa btn-kucuk" data-wa="Merhaba, Ekmek Kâğıdı için fiyat ve numune bilgisi almak istiyorum." target="_blank" rel="noopener"><svg class="ikon"><use href="#i-wa"/></svg> Fiyat / Numune İste</a></div></div></article><article class="urun" id="strec" data-sek="tumu gida"><span class="urun-rozet r-ambalaj-malzemeleri">Gıda &amp; Paket Servis</span><div class="urun-gorsel sari" role="img" aria-label="Streç (temsili çizim)"><svg class="" viewBox="0 0 100 120" aria-hidden="true" style="color:rgba(255,255,255,.92)"><use href="#u-strec"/></svg><span class="temsili">Temsili çizim</span></div><div class="urun-ic"><h4>Streç</h4><p>Gıda ve ürün sarımı için.</p><ul class="kullanim"><li>Market</li><li>Kasap</li><li>Restoran</li></ul><div class="urun-btn"><a class="btn btn-wa btn-kucuk" data-wa="Merhaba, Streç için fiyat ve numune bilgisi almak istiyorum." target="_blank" rel="noopener"><svg class="ikon"><use href="#i-wa"/></svg> Fiyat / Numune İste</a></div></div></article></div>
     </div></div></section>
 <section class="bolum bolum-gri">
   <div class="kap icerik">
@@ -132,7 +149,9 @@
         <svg class="marka-logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"/></svg>
         <span><span class="marka-ad"><b>UMUT</b><i>POŞET · BEZ ÇANTA · AMBALAJ</i></span><span class="marka-alt">Mersin • Ücretsiz Teslimat</span></span>
       </div>
-      <p>Mersin'de baskılı ve baskısız poşet, bez çanta ve ambalaj malzemeleri. Mersin içi numune imkânı ve ücretsiz teslimat.</p>
+      <h4>Hakkımızda</h4>
+      <p>Umut Poşet Bez Çanta ve Ambalaj; Mersin'de esnafa ve kurumsal işletmelere baskılı ve baskısız poşet ile ambalaj malzemeleri tedarik eder. Yenişehir'deki adresimizden merkez ve tüm ilçelere, numune imkânı ve ücretsiz teslimatla hizmet veriyoruz.</p>
+      <div class="alt-btn"><a class="btn btn-wa btn-kucuk" data-wa="Merhaba, web sitenizden ulaşıyorum. Bilgi almak istiyorum." target="_blank" rel="noopener"><svg class="ikon"><use href="#i-wa"/></svg> WhatsApp</a><a class="btn btn-sari btn-kucuk" href="tel:+905520185032"><svg class="ikon"><use href="#i-tel"/></svg> Hemen Ara</a></div>
     </div>
     <div>
       <h4>Ürünler</h4>
@@ -185,6 +204,7 @@
   <a class="sabit-wa" data-wa="Merhaba, web sitenizden ulaşıyorum. Poşet ve ambalaj ürünleriniz hakkında bilgi almak istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg> WhatsApp'tan Yaz</a>
 </div>
 
-<script src="assets/site.js?v=6"></script>
+<script src="assets/urun-veri.js?v=7"></script>
+<script src="assets/site.js?v=7"></script>
 </body>
 </html>
