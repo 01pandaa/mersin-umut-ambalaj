@@ -18,6 +18,7 @@ FORM = arasi('<form class="form"', "</form>", True)
 ADIMLAR = arasi('<ol class="adimlar">', "</ol>", True)
 KARTLAR = re.findall(r'<article class="kart">.*?</article>', idx, re.S)
 
+ALAN = "https://www.umutambalajmersin.com/"  # sitenin yayınlandığı alan adı
 TEL = "tel:+905520185032"
 TELG = "0552 018 50 32"
 e = html.escape
@@ -65,6 +66,7 @@ def sayfa(dosya, baslik, aciklama, govde, ek_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="canonical" href="{ALAN}{dosya}">
 <link rel="stylesheet" href="assets/site.css">
 {ek_head}
 </head>
@@ -407,3 +409,13 @@ govde += f'''
 '''
 sayfa("iletisim.html", "İletişim | Umut Poşet Bez Çanta ve Ambalaj, Yenişehir Mersin",
       "Umut Poşet Bez Çanta ve Ambalaj iletişim: 0552 018 50 32 (telefon ve WhatsApp), Eğriçam Mah. 2270 Sk. No:2 Yenişehir / Mersin. Yol tarifi ve hızlı teklif formu.", govde)
+
+# ------------------------------------------------------------------ SITEMAP + ROBOTS
+import glob
+sayfalar = ["index.html"] + sorted(f for f in (os.path.basename(x) for x in glob.glob(os.path.join(KOK, "*.html"))) if f != "index.html")
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+for f in sayfalar:
+    sm += "  <url><loc>" + ALAN + ("" if f == "index.html" else f) + "</loc></url>\n"
+open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8").write(sm + "</urlset>\n")
+open(os.path.join(KOK, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\n\nSitemap: " + ALAN + "sitemap.xml\n")
+print("yazıldı: sitemap.xml, robots.txt")
