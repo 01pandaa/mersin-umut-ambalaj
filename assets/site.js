@@ -14,7 +14,6 @@ var AYAR = {
     hero3:    "gorseller/baskili-poset-mutfak-namu.jpg", // kendi üretimimiz: baskılı atlet poşet
     hero4:    "gorseller/baskili-poset-kuruyemis.jpg", // kendi üretimimiz: kuruyemişçi poşeti
     poset:    "gorseller/baskisiz-beyaz-poset.jpg", // kendi ürünümüz: baskısız beyaz atlet poşet
-    bezcanta: "https://images.unsplash.com/photo-1574365569389-a10d488ca3fb", // beyaz bez çanta
     kargo:    "https://images.unsplash.com/photo-1617909518330-40f3712c516c", // bantlı kargo kolisi
     kraft:    "https://images.unsplash.com/photo-1597974828431-9078248d8cc9", // paket servis kutu ve kapları
     balonlu:  "https://images.unsplash.com/photo-1736979110904-d9d9efb35cf6", // balonlu naylon

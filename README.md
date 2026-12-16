@@ -1,4 +1,4 @@
-# Umut Poşet Bez Çanta ve Ambalaj — Web Sitesi
+# Umut Poşet ve Ambalaj — Web Sitesi
 
 Statik site; kurulum gerektirmez. GitHub Pages, Netlify, Vercel ya da herhangi bir hosting'e doğrudan yüklenebilir.
 

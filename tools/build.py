@@ -19,7 +19,7 @@ ADIMLAR = '<ol class="adimlar">\n      <li class="adim"><h3>Bize ulaşın</h3><p
 KARTLAR = re.findall(r'<article class="kart">.*?</article>', idx, re.S)
 
 ALAN = "https://www.umutambalajmersin.com/"  # sitenin yayınlandığı alan adı
-SURUM = "9"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
+SURUM = "10"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
 TEL = "tel:+905520185032"
 TELG = "0552 018 50 32"
 e = html.escape
@@ -259,7 +259,7 @@ open(os.path.join(KOK, "assets", "urun-veri.js"), "w", encoding="utf-8").write("
 
 ILCELER = [
  dict(slug="yenisehir", ad="Yenişehir", ek="'de", ozet="Adresimizin bulunduğu ilçe; numune ve teslimatta kapı komşunuzuz.",
-  p=["Umut Poşet Bez Çanta ve Ambalaj'ın adresi Yenişehir'de, <strong>Eğriçam Mahallesi 2270 Sokak No:2</strong>'de. İlçedeki işletmeler için bu, numuneyi görmek ve siparişi teslim almak açısından büyük kolaylık demek.",
+  p=["Umut Poşet ve Ambalaj'ın adresi Yenişehir'de, <strong>Eğriçam Mahallesi 2270 Sokak No:2</strong>'de. İlçedeki işletmeler için bu, numuneyi görmek ve siparişi teslim almak açısından büyük kolaylık demek.",
      "Yenişehir; cadde mağazaları, alışveriş merkezleri çevresindeki butikleri, kafeleri, restoranları ve ofisleriyle Mersin'in en hareketli ticaret bölgelerinden biri. Baskısız poşetten logolu mağaza poşetine, sızdırmaz kaptan streçe kadar ihtiyaçlarınızı karşılıyoruz."],
   isletme=["Butik & Mağaza", "Kafe & Restoran", "Kozmetik", "Eczane", "Market", "E-ticaret"]),
  dict(slug="mezitli", ad="Mezitli", ek="'de", ozet="Sahil boyu kafe, restoran ve butiklere düzenli sevkiyat.",
@@ -338,7 +338,7 @@ for u, k in TUM:
              '<h2>Sık sorulan sorular</h2>' + sss(sorular) + '</div>' + yan(mesaj, k["ad"] + " grubundaki diğer ürünler", diger) + '</div></section>\n'
              '<section class="bolum bolum-gri"><div class="kap"><div class="baslik"><h2>' + e(k["ad"]) + ' grubundan diğer ürünler</h2></div><div class="urun-izgara">' + benzer + '</div></div></section>\n')
     govde += cta(e(ad_kisa) + " için teklif alın", "Boyutu ve adedi yazın, fiyatı hemen iletelim.", mesaj)
-    sayfa(u["slug"] + ".html", "Mersin " + ad_kisa + " | Umut Poşet Bez Çanta ve Ambalaj",
+    sayfa(u["slug"] + ".html", "Mersin " + ad_kisa + " | Umut Poşet ve Ambalaj",
           "Mersin'de " + ad_kisa.lower().replace("i̇", "i") + ". " + u["acik"] + " Numune imkânı ve Mersin içi elden teslimat. 0552 018 50 32", govde, sss_ld(sorular))
 
 # ------------------------------------------------------------------ KATEGORİ SAYFALARI
@@ -373,7 +373,7 @@ sayfa("urunler.html", "Ürünler: Poşet, Baskılı Poşet ve Ambalaj Malzemeler
 # ------------------------------------------------------------------ ESKİ ADRESLER -> YÖNLENDİRME
 for eski, yeni in YONLENDIR.items():
     open(os.path.join(KOK, eski), "w", encoding="utf-8").write(
-        '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Umut Poşet Bez Çanta ve Ambalaj</title>'
+        '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Umut Poşet ve Ambalaj</title>'
         '<meta name="robots" content="noindex"><link rel="canonical" href="' + ALAN + yeni + '">'
         '<meta http-equiv="refresh" content="0; url=' + yeni + '"></head>'
         '<body><p><a href="' + yeni + '">Sayfa taşındı, devam etmek için tıklayın.</a></p></body></html>\n')
@@ -464,7 +464,7 @@ govde += f'''
   </div>
 </section>
 ''' + cta("Numune talebiniz mi var?", "Hangi ürünle ilgilendiğinizi yazın, hemen dönüş yapalım.", nm)
-sayfa("numune-teslimat.html", "Numune ve Ücretsiz Teslimat | Umut Poşet Bez Çanta ve Ambalaj Mersin",
+sayfa("numune-teslimat.html", "Numune ve Ücretsiz Teslimat | Umut Poşet ve Ambalaj Mersin",
       "Mersin içinde poşet ve ambalaj ürünlerinde numune imkânı ve ücretsiz teslimat. Sipariş adımları ve sık sorulan sorular.", govde, sss_ld(ns))
 
 # ------------------------------------------------------------------ İLETİŞİM
@@ -478,7 +478,7 @@ govde += f'''
   <div class="kap iletisim-acik">
     <div>
       <div class="ilet-kart acik">
-        <h3>Umut Poşet Bez Çanta ve Ambalaj</h3>
+        <h3>Umut Poşet ve Ambalaj</h3>
         <ul class="ilet-liste">
           <li><span class="daire"><svg viewBox="0 0 24 24"><use href="#i-kisi"/></svg></span><div><small>İletişim Kişisi</small><strong>Metin Tuzlu</strong></div></li>
           <li><span class="daire"><svg viewBox="0 0 24 24"><use href="#i-tel"/></svg></span><div><small>Telefon &amp; WhatsApp</small><a href="{TEL}">{TELG}</a></div></li>
@@ -492,14 +492,14 @@ govde += f'''
           <a class="btn btn-insta" href="https://www.instagram.com/umut.poset.ambalaj" target="_blank" rel="noopener"><svg class="ikon"><use href="#i-insta"/></svg> Instagram'da İncele</a>
         </div>
       </div>
-      <div class="harita acik" style="margin-top:20px"><iframe title="Umut Poşet Bez Çanta ve Ambalaj konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={HARITA_Q}&output=embed"></iframe></div>
+      <div class="harita acik" style="margin-top:20px"><iframe title="Umut Poşet ve Ambalaj konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={HARITA_Q}&output=embed"></iframe></div>
     </div>
     {FORM}
   </div>
 </section>
 '''
-sayfa("iletisim.html", "İletişim | Umut Poşet Bez Çanta ve Ambalaj, Yenişehir Mersin",
-      "Umut Poşet Bez Çanta ve Ambalaj iletişim: 0552 018 50 32 (telefon ve WhatsApp), Eğriçam Mah. 2270 Sk. No:2 Yenişehir / Mersin. Yol tarifi ve hızlı teklif formu.", govde)
+sayfa("iletisim.html", "İletişim | Umut Poşet ve Ambalaj, Yenişehir Mersin",
+      "Umut Poşet ve Ambalaj iletişim: 0552 018 50 32 (telefon ve WhatsApp), Eğriçam Mah. 2270 Sk. No:2 Yenişehir / Mersin. Yol tarifi ve hızlı teklif formu.", govde)
 
 # ------------------------------------------------------------------ SITEMAP + ROBOTS
 import glob
