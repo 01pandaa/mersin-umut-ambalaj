@@ -576,3 +576,76 @@ html{scroll-padding-top:140px}
 
 /* Slaytta 3 görsel: büyük solda, iki küçük sağda alt alta */
 .slayt-gorsel:has(.gorsel:nth-child(3)):not(:has(.gorsel:nth-child(4))){grid-template-rows:1fr 1fr}
+
+/* ==================================================================
+   V3: SADE ANA SAYFA — daha küçük ve yumuşak yazılar, yalnızca görselli banner
+   ================================================================== */
+h1,h2,h3,h4{letter-spacing:-.01em}
+.bolum{padding-block:60px}
+.baslik{margin-bottom:30px;max-width:680px}
+.baslik h2,.bolge h2{font-size:clamp(1.35rem,2.2vw,1.8rem)!important;font-weight:700}
+.baslik p{font-size:.98rem;margin-top:10px}
+.ust-etiket{font-size:.7rem;font-weight:700;padding:5px 11px}
+.sayfa-hero h1{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700}
+.sayfa-hero p{font-size:1rem}
+.btn{font-weight:600;font-size:.95rem}
+.yazi h2{font-size:clamp(1.15rem,1.9vw,1.4rem);font-weight:700}
+.yazi p,.bolge p{font-size:.98rem}
+.kart,.urun,.sektor,.bolge-kart,.form,.yan-kart{box-shadow:0 6px 20px -14px rgba(15,23,42,.25)}
+.neden-liste h3,.sektor h3,.bolge-kart h3,.urun-ic h4{font-weight:700}
+.ilet-kart h3,.form h3{font-size:1.2rem;font-weight:700}
+.cta-bant strong{font-size:1.1rem;font-weight:700}
+.guven strong{font-size:.92rem;font-weight:700}
+.katbar a{font-weight:600}
+.mega-dugme{font-weight:700}
+
+/* Yalnızca görselli kayan banner */
+.slider.sade{background:var(--zemin-2);color:inherit;padding:26px 0 14px}
+.slider.sade>.kap{position:relative}
+.slider.sade .slayt{display:block;border-radius:22px;overflow:hidden}
+.banner{display:grid;gap:10px;height:clamp(200px,30vw,400px)}
+.banner.n3{grid-template-columns:1.7fr 1fr 1fr}
+.banner.n2{grid-template-columns:1.7fr 1fr}
+.banner .gorsel{min-height:0;border-radius:18px}
+.banner .gorsel figcaption{font-size:.8rem;font-weight:600;left:12px;bottom:12px}
+.slider.sade .slayt:hover .gorsel img{transform:scale(1.03)}
+.slider.sade .slider-ok{width:40px;height:40px;background:#fff;color:var(--koyu);border:1px solid var(--cizgi);box-shadow:var(--golge);font-size:1.5rem}
+.slider.sade .slider-ok:hover{background:var(--sari);border-color:var(--sari)}
+.slider.sade .slider-ok.onceki{left:-8px}.slider.sade .slider-ok.sonraki{right:-8px}
+.slider.sade .slider-nokta{position:static;margin-top:12px}
+.slider.sade .slider-nokta button::before{background:#CBD5E1;height:4px;width:22px}
+.slider.sade .slider-nokta button[aria-current="true"]::before{background:var(--koyu);width:30px}
+
+/* Yuvarlak ürün bağlantıları (14 ürün) */
+.hizli-serit{padding-block:34px 44px;border-bottom:0}
+.giris{text-align:center;max-width:720px;margin:0 auto 26px}
+.giris h1{font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:700}
+.giris p{color:var(--metin-2);font-size:.96rem;margin-top:8px}
+.hizli-izgara{grid-template-columns:repeat(7,1fr);gap:22px 14px}
+.hizli{font-weight:600;font-size:.84rem;color:var(--metin)}
+.hizli .urun-gorsel{max-width:96px}
+
+/* Ürün sayfası */
+.urun-buyuk .urun-gorsel{border-radius:var(--r);box-shadow:var(--golge-lg);max-width:420px;margin-left:auto}
+.olculer.buyuk span{font-size:.92rem;padding:7px 14px;border-radius:8px}
+#ornekler{padding-top:20px}
+
+@media (max-width:1180px){.hizli-izgara{grid-template-columns:repeat(7,1fr)}}
+@media (max-width:960px){
+  .hizli-izgara{grid-template-columns:repeat(5,1fr)}
+  .slider.sade .slider-ok{top:50%;bottom:auto;transform:translateY(-50%)}
+  .slider.sade .slider-ok.onceki{left:4px}.slider.sade .slider-ok.sonraki{right:4px}
+  .urun-buyuk .urun-gorsel{margin:0 auto;max-width:300px}
+}
+@media (max-width:640px){
+  .bolum{padding-block:44px}
+  .slider.sade{padding-top:16px}
+  .banner{height:210px;gap:6px}
+  .banner.n3{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr}
+  .banner.n3 .gorsel:first-child{grid-row:span 2}
+  .banner .gorsel{border-radius:12px}
+  .banner .gorsel figcaption{font-size:.68rem;left:6px;bottom:6px;padding:3px 8px}
+  .slider.sade .slider-ok{width:34px;height:34px;font-size:1.2rem}
+  .hizli-izgara{grid-template-columns:repeat(4,1fr);gap:16px 8px}
+  .hizli{font-size:.7rem}
+}

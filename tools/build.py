@@ -15,11 +15,11 @@ SPRITE = arasi("<!-- SVG ikon seti -->", "<!-- 1. ÜST MENÜ -->")
 UST = arasi("<!-- 1. ÜST MENÜ -->", "<main>")
 ALT = arasi('<footer class="alt">', '<script src="assets/site.js')
 FORM = arasi('<form class="form"', "</form>", True)
-ADIMLAR = arasi('<ol class="adimlar">', "</ol>", True)
+ADIMLAR = '<ol class="adimlar">\n      <li class="adim"><h3>Bize ulaşın</h3><p>WhatsApp\'tan yazın ya da arayın; ihtiyacınız olan ürünü, ölçüyü ve yaklaşık adedi iletin.</p></li>\n      <li class="adim"><h3>Numuneyi inceleyin</h3><p>Mersin içinde numune imkânımızla ürünün kalitesini, ölçüsünü ve dokusunu yerinde görün.</p></li>\n      <li class="adim"><h3>Teklifinizi alın</h3><p>Baskılı veya baskısız tercihinize göre net fiyat ve teslim süresi bilgisini paylaşalım.</p></li>\n      <li class="adim"><h3>Ücretsiz teslim alın</h3><p>Siparişiniz Mersin merkez ve ilçelerdeki adresinize ücretsiz teslim edilir.</p></li>\n    </ol>'
 KARTLAR = re.findall(r'<article class="kart">.*?</article>', idx, re.S)
 
 ALAN = "https://www.umutambalajmersin.com/"  # sitenin yayınlandığı alan adı
-SURUM = "8"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
+SURUM = "9"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
 TEL = "tel:+905520185032"
 TELG = "0552 018 50 32"
 e = html.escape
@@ -203,7 +203,7 @@ def urun_karti(u, k, detay=True):
     kul = '<ul class="kullanim">' + "".join("<li>" + e(x) + "</li>" for x in u["kul"]) + "</ul>"
     olcu = ('<div class="olculer" aria-label="Boyut seçenekleri">' + "".join("<span>" + e(x) + "</span>" for x in u["olcu"]) + "</div>") if u["olcu"] else ""
     sek = " ".join(["tumu"] + u["sek"] + (["one"] if u["one"] else []))
-    dty = ('<a class="btn btn-acik btn-kucuk" href="' + k["slug"] + '.html#' + u["slug"] + '">Detaylar</a>') if detay else ""
+    dty = ('<a class="btn btn-acik btn-kucuk" href="' + u["slug"] + '.html">Detaylar</a>') if detay else ""
     return ('<article class="urun" id="' + u["slug"] + '" data-sek="' + sek + '"><span class="urun-rozet r-' + k["slug"] + '">' + e(k["rozet"]) + '</span>' + urun_gorsel(u) +
             '<div class="urun-ic"><h4>' + e(u["ad"]) + '</h4><p>' + e(u["acik"]) + '</p>' + kul + olcu +
             '<div class="urun-btn">' + wa(m, "Fiyat / Numune İste", "btn btn-wa btn-kucuk") + dty + '</div></div></article>')
@@ -224,9 +224,9 @@ def _yerlestir(metin, ad, icerik):
     return metin[:i] + "\n" + icerik + "\n" + metin[j:]
 
 _mega = '<div class="mega-panel" id="megaPanel">' + "".join(
-    '<div><a class="mega-bas" href="' + k["slug"] + '.html">' + e(k["ad"]) + '</a>' + "".join('<a href="' + k["slug"] + '.html#' + u["slug"] + '">' + e(u["ad"]) + '</a>' for u in k["urunler"]) + '</div>' for k in URUNLER) + '</div>'
+    '<div><a class="mega-bas" href="' + k["slug"] + '.html">' + e(k["ad"]) + '</a>' + "".join('<a href="' + u["slug"] + '.html">' + e(u["ad"]) + '</a>' for u in k["urunler"]) + '</div>' for k in URUNLER) + '</div>'
 _hizli = '<div class="hizli-izgara">' + "".join(
-    '<a class="hizli" href="' + BUL[s][1]["slug"] + '.html#' + s + '">' + urun_gorsel(BUL[s][0], False) + '<span>' + e(BUL[s][0]["ad"].replace(" (Kulplu)", "")) + '</span></a>' for s in HIZLI) + '</div>'
+    '<a class="hizli" href="' + u["slug"] + '.html">' + urun_gorsel(u, False) + '<span>' + e(u["ad"].replace(" (Kulplu)", "")) + '</span></a>' for u, k in TUM) + '</div>'
 _sekmeler = [("tumu", "Tümü"), ("one", "Öne Çıkanlar"), ("baskisiz", "Baskısız Poşetler"), ("baskili", "Baskılı Ürünler"), ("gida", "Gıda & Paket Servis")]
 _vitrin = ('<section class="bolum" id="urunler">\n  <div class="kap">\n    <div class="baslik">\n      <span class="ust-etiket">Ürün Vitrini</span>\n'
            '      <h2>Poşetten ambalaja, işletmenizin tüm ihtiyacı tek tedarikçide</h2>\n'
@@ -236,23 +236,23 @@ _vitrin = ('<section class="bolum" id="urunler">\n  <div class="kap">\n    <div 
            '    <div class="urun-izgara vitrin" id="vitrin">' + "".join(urun_karti(u, k) for u, k in TUM) + '</div>\n'
            '    <p class="vitrin-alt"><a class="btn btn-koyu" href="urunler.html">Tüm ürünleri kategorilere göre gör →</a></p>\n  </div>\n</section>')
 _sektor = '<div class="sektorler">' + "".join(
-    '<div class="sektor"><h3>' + e(ad) + '</h3><p>' + e(ac) + '</p><ul>' + "".join('<li><a href="' + BUL[s][1]["slug"] + '.html#' + s + '">' + e(BUL[s][0]["ad"]) + '</a></li>' for s in ss) + '</ul>' +
+    '<div class="sektor"><h3>' + e(ad) + '</h3><p>' + e(ac) + '</p><ul>' + "".join('<li><a href="' + s + '.html">' + e(BUL[s][0]["ad"]) + '</a></li>' for s in ss) + '</ul>' +
     wa("Merhaba, " + ad + " işletmem için poşet / ambalaj teklifi almak istiyorum.", "Bu sektör için teklif al", "btn btn-wa btn-kucuk") + '</div>' for ad, ac, ss in SEKTORLER) + '</div>'
 
 _ana = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
-for _ad, _ic in [("MEGA", _mega), ("HIZLI", _hizli), ("KATALOG", _vitrin), ("SEKTOR", _sektor)]:
+for _ad, _ic in [("MEGA", _mega), ("HIZLI", _hizli), ("SEKTOR", _sektor)]:
     _ana = _yerlestir(_ana, _ad, _ic)
 open(os.path.join(KOK, "index.html"), "w", encoding="utf-8").write(_ana)
-print("güncellendi: index.html (mega menü, hızlı kategoriler, vitrin, sektörler)")
+print("güncellendi: index.html (mega menü, ürün bağlantıları, sektörler)")
 # Ortak parçaları güncel index.html'den yeniden al
 idx = _ana
 SPRITE = arasi("<!-- SVG ikon seti -->", "<!-- 1. ÜST MENÜ -->")
 UST = arasi("<!-- 1. ÜST MENÜ -->", "<main>")
 ALT = arasi('<footer class="alt">', '<script src="assets/urun-veri.js')
 FORM = arasi('<form class="form"', "</form>", True)
-ADIMLAR = arasi('<ol class="adimlar">', "</ol>", True)
+ADIMLAR = '<ol class="adimlar">\n      <li class="adim"><h3>Bize ulaşın</h3><p>WhatsApp\'tan yazın ya da arayın; ihtiyacınız olan ürünü, ölçüyü ve yaklaşık adedi iletin.</p></li>\n      <li class="adim"><h3>Numuneyi inceleyin</h3><p>Mersin içinde numune imkânımızla ürünün kalitesini, ölçüsünü ve dokusunu yerinde görün.</p></li>\n      <li class="adim"><h3>Teklifinizi alın</h3><p>Baskılı veya baskısız tercihinize göre net fiyat ve teslim süresi bilgisini paylaşalım.</p></li>\n      <li class="adim"><h3>Ücretsiz teslim alın</h3><p>Siparişiniz Mersin merkez ve ilçelerdeki adresinize ücretsiz teslim edilir.</p></li>\n    </ol>'
 # Arama kutusu için ürün verisi
-_veri = [dict(ad=u["ad"], kat=k["ad"], url=k["slug"] + ".html#" + u["slug"], ara=" ".join([u["ad"], k["ad"]] + u["kul"])) for u, k in TUM]
+_veri = [dict(ad=u["ad"], kat=k["ad"], url=u["slug"] + ".html", ara=" ".join([u["ad"], k["ad"]] + u["kul"])) for u, k in TUM]
 _veri += [dict(ad=k["ad"], kat="Kategori", url=k["slug"] + ".html", ara=k["ad"]) for k in URUNLER]
 open(os.path.join(KOK, "assets", "urun-veri.js"), "w", encoding="utf-8").write("/* tools/build.py tarafından üretilir */\nwindow.URUN_VERI = " + json.dumps(_veri, ensure_ascii=False) + ";\n")
 
@@ -315,6 +315,31 @@ def mini_urunler():
 SIPARIS_P = ('<h2>Nasıl sipariş verilir?</h2><p>WhatsApp\'tan yazın ya da arayın; ihtiyacınız olan ürünü, boyutu ve yaklaşık adedi iletin. '
              'Mersin içindeyseniz numuneyi görün, teklifinizi alın, siparişiniz adresinize elden teslim edilsin. '
              'Ayrıntılar için <a class="ic" href="numune-teslimat.html">Numune &amp; Teslimat</a> sayfasına bakabilirsiniz.</p>')
+
+# ------------------------------------------------------------------ ÜRÜN SAYFALARI (her ürünün kendi sayfası)
+GIRIS = {"posetler": "Günlük satış için baskısız, pratik ve ekonomik. ", "baskili-posetler": "Markanızı müşterinizin elinde taşıyan baskılı çözüm. ", "ambalaj-malzemeleri": "Gıda işletmelerinin günlük ambalaj ihtiyacı için. "}
+for u, k in TUM:
+    mesaj = "Merhaba, " + u["ad"] + " için fiyat ve numune bilgisi almak istiyorum."
+    sorular = list(ORTAK_SSS)
+    if u["olcu"] == BOYLAR:
+        sorular.insert(0, ("Hangi boyutlar var?", u["ad"] + " mini, küçük, orta ve büyük boy seçenekleriyle sunulur. Hangi boyun işinize uygun olduğunu numune üzerinden birlikte belirleyebiliriz."))
+    if k["slug"] == "baskili-posetler":
+        sorular.insert(0, ("Baskı için ne göndermem gerekiyor?", "Logonuzu (varsa), poşette yer almasını istediğiniz yazıları, istediğiniz ölçüyü ve yaklaşık adedi iletmeniz yeterli."))
+    olcu = ("<h2>Boyut seçenekleri</h2>" + '<div class="olculer buyuk">' + "".join("<span>" + e(x) + "</span>" for x in u["olcu"]) + "</div>") if u["olcu"] else ""
+    baski = ("<h2>Baskı süreci nasıl işler?</h2>" + tik(BASKI_ADIM)) if k["slug"] == "baskili-posetler" and u["slug"] != "gulen-yuz-baskili-poset" else ""
+    benzer = "".join(urun_karti(x, k) for x in k["urunler"] if x is not u)
+    diger = [(x["ad"], x["slug"] + ".html") for x in k["urunler"] if x is not u] + [("Tüm ürünler", "urunler.html")]
+    ad_kisa = u["ad"].replace(" (Kulplu)", "")
+    govde = ('<section class="sayfa-hero"><div class="kap iki"><div>' + kirinti(("Ürünler", "urunler.html"), (k["ad"], k["slug"] + ".html"), (ad_kisa, "")) +
+             '<h1>' + e(u["ad"]) + '</h1><p>' + GIRIS[k["slug"]] + e(u["acik"]) + ' Mersin içinde elden teslim.</p><div class="hero-btn">' +
+             wa(mesaj, "WhatsApp'tan Fiyat Al") + ara() + '</div></div><div class="urun-buyuk">' + urun_gorsel(u) + '</div></div></section>\n'
+             '<section class="bolum"><div class="kap icerik"><div class="yazi">' + olcu +
+             '<h2>Kimler kullanıyor?</h2><ul class="kullanim">' + "".join("<li>" + e(x) + "</li>" for x in u["kul"]) + '</ul>' + baski + SIPARIS_P +
+             '<h2>Sık sorulan sorular</h2>' + sss(sorular) + '</div>' + yan(mesaj, k["ad"] + " grubundaki diğer ürünler", diger) + '</div></section>\n'
+             '<section class="bolum bolum-gri"><div class="kap"><div class="baslik"><h2>' + e(k["ad"]) + ' grubundan diğer ürünler</h2></div><div class="urun-izgara">' + benzer + '</div></div></section>\n')
+    govde += cta(e(ad_kisa) + " için teklif alın", "Boyutu ve adedi yazın, fiyatı hemen iletelim.", mesaj)
+    sayfa(u["slug"] + ".html", "Mersin " + ad_kisa + " | Umut Poşet Bez Çanta ve Ambalaj",
+          "Mersin'de " + ad_kisa.lower().replace("i̇", "i") + ". " + u["acik"] + " Numune imkânı ve Mersin içi elden teslimat. 0552 018 50 32", govde, sss_ld(sorular))
 
 # ------------------------------------------------------------------ KATEGORİ SAYFALARI
 for k in URUNLER:
