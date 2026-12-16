@@ -656,3 +656,12 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 .marka-alt.ana svg{width:12px;height:12px;fill:currentColor}
 .marka:hover .marka-alt.ana{background:var(--sari);color:var(--koyu)}
 @media (max-width:640px){.marka-ad i{letter-spacing:.14em}.marka-alt.ana{font-size:.66rem;margin-top:3px;padding:1px 8px 1px 6px}}
+
+/* Tek görselli banner slaytları (1600x900) ve 16 ürünlü yuvarlak şerit */
+.banner.n1{display:block;height:auto;aspect-ratio:16/9;background:#E2E8F0}
+.banner.n1 img{width:100%;height:100%;object-fit:cover;display:block}
+.slider.sade .slayt:hover .banner.n1 img{transform:none}
+.hizli-izgara{grid-template-columns:repeat(8,1fr)}
+@media (max-width:960px){.hizli-izgara{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){.banner.n1{height:auto}.slider.sade .slayt{border-radius:14px}}
+#urunler{padding-top:10px}
