@@ -19,7 +19,7 @@ ADIMLAR = '<ol class="adimlar">\n      <li class="adim"><h3>Bize ulaşın</h3><p
 KARTLAR = re.findall(r'<article class="kart">.*?</article>', idx, re.S)
 
 ALAN = "https://www.umutambalajmersin.com/"  # sitenin yayınlandığı alan adı
-SURUM = "13"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
+SURUM = "14"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
 TEL = "tel:+905520185032"
 TELG = "0552 018 50 32"
 e = html.escape
@@ -151,7 +151,7 @@ URUNLER = [
   ozet="Firma logonuz ve bilgilerinizle size özel baskılı poşetler.",
   urunler=[
    U("baskili-atlet-poset", "Baskılı Atlet Poşet", "Logonuz ve iletişim bilgilerinizle baskılı atlet poşet.", ("foto", "gorseller/baskili-poset-mutfak-namu.jpg"), ["Restoran", "Fırın", "Kuruyemişçi"], ["24×45 cm", "28×50 cm", "Özel ölçü"], ["baskili"], True),
-   U("baskili-magaza-poseti", "Baskılı Mağaza Poşeti", "Mağaza ve butikler için logo baskılı poşet.", ("cizim", "u-magaza", "sari", ["#0F172A"], "LOGONUZ"), ["Butik", "Giyim", "Kozmetik"], ["Ölçü isteğe göre"], ["baskili"], True),
+   U("baskili-magaza-poseti", "Baskılı Mağaza Poşeti", "Mağaza ve butikler için logo baskılı poşet.", ("foto", "gorseller/urun-baskili-magaza-poseti.jpg"), ["Butik", "Giyim", "Kozmetik"], ["Ölçü isteğe göre"], ["baskili"], True),
    U("baskili-baklava-poseti", "Baskılı Baklava Poşeti (Kulplu)", "Tatlıcı ve baklavacılar için kulplu, baskılı poşet.", ("cizim", "u-kulplu", "", ["#0F172A"], "LOGONUZ"), ["Tatlıcı", "Baklavacı", "Pastane"], ["Ölçü isteğe göre"], ["baskili", "gida"]),
    U("gulen-yuz-baskili-poset", "Gülen Yüz Baskılı Poşet", "Hazır gülen yüz baskılı poşet.", ("foto", "gorseller/urun-gulen-yuz-poset.jpg"), ["Market", "Büfe", "Bakkal"], [], ["baskili"]),
   ]),
