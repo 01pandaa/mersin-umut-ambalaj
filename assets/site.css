@@ -665,3 +665,8 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 @media (max-width:960px){.hizli-izgara{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:640px){.banner.n1{height:auto}.slider.sade .slayt{border-radius:14px}}
 #urunler{padding-top:10px}
+
+/* Yeni logo (görsel): üst menüde beyaz zeminli işaret, footer'da tam logo */
+.marka-logo.foto{width:56px;height:56px;background:#fff;border-radius:13px;padding:2px;object-fit:contain}
+.alt-logo{width:140px;height:auto;background:#fff;border-radius:16px;padding:8px}
+@media (max-width:640px){.marka-logo.foto{width:46px;height:46px;border-radius:11px}}

@@ -19,7 +19,7 @@ ADIMLAR = '<ol class="adimlar">\n      <li class="adim"><h3>Bize ulaşın</h3><p
 KARTLAR = re.findall(r'<article class="kart">.*?</article>', idx, re.S)
 
 ALAN = "https://www.umutambalajmersin.com/"  # sitenin yayınlandığı alan adı
-SURUM = "12"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
+SURUM = "13"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
 TEL = "tel:+905520185032"
 TELG = "0552 018 50 32"
 e = html.escape
@@ -63,7 +63,8 @@ def sayfa(dosya, baslik, aciklama, govde, ek_head=""):
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -130,8 +131,8 @@ def U(slug, ad, acik, g, kul, olcu=(), sek=(), one=False):
     return dict(slug=slug, ad=ad, acik=acik, g=g, kul=list(kul), olcu=list(olcu), sek=list(sek), one=one)
 URUNLER = [
  dict(slug="posetler", ad="Poşetler", kisa="Poşetler", ikon="u-atlet", rozet="Baskısız",
-  title="Mersin Poşet: Hışır, Beyaz, Siyah, Renkli Poşet ve Çerez Torbası | Umut Ambalaj",
-  desc="Mersin'de hışır poşet, renkli hışır poşet, beyaz, siyah ve renkli poşet, çerez ve bakliyat torbası, rulo ekmek poşeti, fırın poşeti. Mini, küçük, orta ve büyük boy. Mersin içi elden teslimat.",
+  title="Mersin Poşet: Hışır, Renkli Hışır, Beyaz, Siyah Poşet ve Çerez Torbası | Umut Ambalaj",
+  desc="Mersin'de hışır poşet, renkli hışır poşet, beyaz ve siyah poşet, çerez ve bakliyat torbası, rulo ekmek poşeti, fırın poşeti. Mini, küçük, orta ve büyük boy. Mersin içi elden teslimat.",
   giris="Market, manav, fırın ve her türlü esnaf için baskısız poşetler. Hepsi mini, küçük, orta ve büyük boy seçenekleriyle; Mersin içinde elden teslim.",
   ozet="Günlük kullanım için baskısız poşetler; mini, küçük, orta ve büyük boy seçenekleriyle.",
   urunler=[
@@ -139,7 +140,6 @@ URUNLER = [
    U("renkli-hisir-poset", "Renkli Hışır Poşet", BOYUT, ("foto", "gorseller/urun-renkli-hisir-poset.jpg"), ["Market", "Pazar", "Züccaciye"], BOYLAR, ["baskisiz"]),
    U("beyaz-poset", "Beyaz Poşet", BOYUT, ("foto", "gorseller/urun-beyaz-poset.jpg"), ["Market", "Fırın", "Eczane"], BOYLAR, ["baskisiz"], True),
    U("siyah-poset", "Siyah Poşet", BOYUT, ("foto", "gorseller/baskisiz-siyah-poset.jpg"), ["Market", "Kasap", "Tuhafiye"], BOYLAR, ["baskisiz"], True),
-   U("renkli-poset", "Renkli Poşet", BOYUT, ("cizim", "u-atlet", "", ["#EF4444", "#22C55E", "#3B82F6"], ""), ["Butik", "Züccaciye", "Pazar"], BOYLAR, ["baskisiz"]),
    U("cerez-torbasi", "Çerez ve Bakliyat Torbası", BOYUT, ("foto", "gorseller/urun-cerez-bakliyat-torbasi.jpg"), ["Kuruyemişçi", "Bakliyatçı", "Aktar"], BOYLAR, ["baskisiz", "gida"]),
    U("rulo-ekmek-poseti", "Rulo Ekmek Poşeti", "Rulo halinde, koparılarak kullanılan ekmek poşeti.", ("foto", "gorseller/urun-rulo-ekmek-poseti.jpg"), ["Fırın", "Market", "Bakkal"], [], ["baskisiz", "gida"]),
    U("adetli-firin-poseti", "Adetli Fırın Poşeti", "Adetli paketlerde fırın poşeti.", ("foto", "gorseller/urun-adetli-firin-poseti.jpg"), ["Fırın", "Pastane", "Simitçi"], [], ["baskisiz", "gida"]),
@@ -177,14 +177,15 @@ YONLENDIR = {
  "kraft-torba-kese-kagidi-gida-ambalaji.html": "ambalaj-malzemeleri.html",
  "kilitli-poset-balonlu-naylon.html": "posetler.html",
  "bez-canta.html": "urunler.html",
+ "renkli-poset.html": "posetler.html",
 }
 # Ana sayfa: hızlı kategori şeridi ve sektör kutuları
-HIZLI = ["hisir-poset", "beyaz-poset", "siyah-poset", "renkli-poset", "baskili-atlet-poset", "baskili-baklava-poseti", "sizdirmaz-kaplar", "strec"]
+HIZLI = ["hisir-poset", "beyaz-poset", "siyah-poset", "renkli-hisir-poset", "baskili-atlet-poset", "baskili-baklava-poseti", "sizdirmaz-kaplar", "strec"]
 SEKTORLER = [
  ("Market & Manav", "Günlük satışın vazgeçilmezi poşetler.", ["hisir-poset", "beyaz-poset", "siyah-poset", "strec"]),
  ("Restoran & Kafe", "Paket servis ve mutfak için.", ["sizdirmaz-kaplar", "baskili-atlet-poset", "strec", "kopuk-tabaklar"]),
  ("Fırın & Pastane", "Tezgâhtan müşteriye temiz sunum.", ["rulo-ekmek-poseti", "adetli-firin-poseti", "ekmek-kagidi", "baskili-atlet-poset"]),
- ("Butik & Giyim", "Markanızı taşıyan poşetler.", ["baskili-magaza-poseti", "renkli-poset", "siyah-poset"]),
+ ("Butik & Giyim", "Markanızı taşıyan poşetler.", ["baskili-magaza-poseti", "siyah-poset", "beyaz-poset"]),
  ("Tatlıcı & Baklavacı", "Kutuya uygun kulplu poşetler.", ["baskili-baklava-poseti", "kopuk-tabaklar", "strec"]),
  ("Kuruyemişçi & Büfe", "Tartıdan çıkan ürüne hazır torbalar.", ["cerez-torbasi", "baskili-atlet-poset", "hisir-poset"]),
 ]
@@ -370,7 +371,7 @@ govde = hero(kirinti(("Ürünler", "")), "Poşet ve Ambalaj Ürünlerimiz",
 govde += '\n<section class="bolum"><div class="kap">\n    ' + katalog + '\n</div></section>\n'
 govde += cta("Aradığınız ürünü bulamadınız mı?", "Listede olmayan poşet ve ambalaj ürünleri için de bize yazın.", "Merhaba, sitenizde göremediğim bir ürün hakkında bilgi almak istiyorum: ")
 sayfa("urunler.html", "Ürünler: Poşet, Baskılı Poşet ve Ambalaj Malzemeleri | Umut Ambalaj Mersin",
-      "Mersin'de hışır, beyaz, siyah ve renkli poşet, çerez torbası, baskılı atlet ve mağaza poşeti, baklava poşeti, sızdırmaz kap, köpük tabak, ekmek kâğıdı ve streç.", govde)
+      "Mersin'de hışır, renkli hışır, beyaz ve siyah poşet, çerez ve bakliyat torbası, baskılı atlet ve mağaza poşeti, baklava poşeti, sızdırmaz kap, köpük tabak, ekmek kâğıdı ve streç.", govde)
 
 # ------------------------------------------------------------------ ESKİ ADRESLER -> YÖNLENDİRME
 for eski, yeni in YONLENDIR.items():
