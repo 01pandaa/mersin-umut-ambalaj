@@ -75,7 +75,7 @@ def sayfa(dosya, baslik, aciklama, govde, ek_head=""):
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PRFNSMK6"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
 </script>
 <!-- Web Portal Faaliyetleri — Ads Takip -->
