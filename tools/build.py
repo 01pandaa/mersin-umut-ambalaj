@@ -19,7 +19,7 @@ ADIMLAR = '<ol class="adimlar">\n      <li class="adim"><h3>Bize ulaşın</h3><p
 KARTLAR = re.findall(r'<article class="kart">.*?</article>', idx, re.S)
 
 ALAN = "https://www.umutambalajmersin.com/"  # sitenin yayınlandığı alan adı
-SURUM = "14"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
+SURUM = "15"  # CSS/JS değişince artırın; tarayıcı önbelleğini yeniler (index.html içinde de güncelleyin)
 TEL = "tel:+905520185032"
 TELG = "0552 018 50 32"
 e = html.escape
@@ -139,7 +139,7 @@ URUNLER = [
    U("hisir-poset", "Orijinal Hışır Poşet", BOYUT, ("foto", "gorseller/urun-hisir-poset.jpg"), ["Market", "Manav", "Pazar"], BOYLAR, ["baskisiz"], True),
    U("renkli-hisir-poset", "Renkli Hışır Poşet", BOYUT, ("foto", "gorseller/urun-renkli-hisir-poset.jpg"), ["Market", "Pazar", "Züccaciye"], BOYLAR, ["baskisiz"]),
    U("beyaz-poset", "Beyaz Poşet", BOYUT, ("foto", "gorseller/urun-beyaz-poset.jpg"), ["Market", "Fırın", "Eczane"], BOYLAR, ["baskisiz"], True),
-   U("siyah-poset", "Siyah Poşet", BOYUT, ("foto", "gorseller/baskisiz-siyah-poset.jpg"), ["Market", "Kasap", "Tuhafiye"], BOYLAR, ["baskisiz"], True),
+   U("siyah-poset", "Siyah Poşet", BOYUT, ("foto", "gorseller/urun-siyah-poset.jpg"), ["Market", "Kasap", "Tuhafiye"], BOYLAR, ["baskisiz"], True),
    U("cerez-torbasi", "Çerez ve Bakliyat Torbası", BOYUT, ("foto", "gorseller/urun-cerez-bakliyat-torbasi.jpg"), ["Kuruyemişçi", "Bakliyatçı", "Aktar"], BOYLAR, ["baskisiz", "gida"]),
    U("rulo-ekmek-poseti", "Rulo Ekmek Poşeti", "Rulo halinde, koparılarak kullanılan ekmek poşeti.", ("foto", "gorseller/urun-rulo-ekmek-poseti.jpg"), ["Fırın", "Market", "Bakkal"], [], ["baskisiz", "gida"]),
    U("adetli-firin-poseti", "Adetli Fırın Poşeti", "Adetli paketlerde fırın poşeti.", ("foto", "gorseller/urun-adetli-firin-poseti.jpg"), ["Fırın", "Pastane", "Simitçi"], [], ["baskisiz", "gida"]),
@@ -150,7 +150,7 @@ URUNLER = [
   giris="Logonuz, işletme adınız ve telefonunuzla size özel baskılı poşetler. Tasarım çalışmasından baskıya ve teslimata kadar tek muhatapla.",
   ozet="Firma logonuz ve bilgilerinizle size özel baskılı poşetler.",
   urunler=[
-   U("baskili-atlet-poset", "Baskılı Atlet Poşet", "Logonuz ve iletişim bilgilerinizle baskılı atlet poşet.", ("foto", "gorseller/baskili-poset-mutfak-namu.jpg"), ["Restoran", "Fırın", "Kuruyemişçi"], ["24×45 cm", "28×50 cm", "Özel ölçü"], ["baskili"], True),
+   U("baskili-atlet-poset", "Baskılı Atlet Poşet", "Logonuz ve iletişim bilgilerinizle baskılı atlet poşet.", ("foto", "gorseller/urun-baskili-atlet-poset.jpg"), ["Restoran", "Fırın", "Kuruyemişçi"], ["24×45 cm", "28×50 cm", "Özel ölçü"], ["baskili"], True),
    U("baskili-magaza-poseti", "Baskılı Mağaza Poşeti", "Mağaza ve butikler için logo baskılı poşet.", ("foto", "gorseller/urun-baskili-magaza-poseti.jpg"), ["Butik", "Giyim", "Kozmetik"], ["Ölçü isteğe göre"], ["baskili"], True),
    U("baskili-baklava-poseti", "Baskılı Baklava Poşeti (Kulplu)", "Tatlıcı ve baklavacılar için kulplu, baskılı poşet.", ("cizim", "u-kulplu", "", ["#0F172A"], "LOGONUZ"), ["Tatlıcı", "Baklavacı", "Pastane"], ["Ölçü isteğe göre"], ["baskili", "gida"]),
    U("gulen-yuz-baskili-poset", "Gülen Yüz Baskılı Poşet", "Hazır gülen yüz baskılı poşet.", ("foto", "gorseller/urun-gulen-yuz-poset.jpg"), ["Market", "Büfe", "Bakkal"], [], ["baskili"]),
