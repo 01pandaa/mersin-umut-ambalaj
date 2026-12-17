@@ -71,6 +71,13 @@ def sayfa(dosya, baslik, aciklama, govde, ek_head=""):
 <link rel="canonical" href="{ALAN}{dosya}">
 <link rel="stylesheet" href="assets/site.css?v={SURUM}">
 {ek_head}
+<!-- Google etiketi (GTM-PRFNSMK6) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PRFNSMK6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <!-- Web Portal Faaliyetleri — Ads Takip -->
 <script src="https://www.webportalfaaliyetleri.com/ads-takip/tracker.js"
         data-site-key="42c342e946b1db3e01ca9be6"
