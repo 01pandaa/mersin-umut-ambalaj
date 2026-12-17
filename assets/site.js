@@ -8,6 +8,8 @@
    ===================================================================== */
 var AYAR = {
   whatsapp: "905520185032",
+  // Google Ads dönüşümü: WhatsApp, telefon ve teklif formu tıklamalarında gönderilir
+  donusum: "AW-18636491615/mHHbCN37vs4dEN-WybZF",
   gorseller: {
     hero1:    "gorseller/baskili-poset-damak.jpg", // kendi üretimimiz: baskılı atlet poşet
     hero2:    "gorseller/baskisiz-beyaz-poset.jpg", // kendi ürünümüz: beyaz atlet poşet
@@ -50,6 +52,18 @@ var AYAR = {
   document.querySelectorAll("a[data-wa]").forEach(function (a) {
     a.href = waLink(a.dataset.wa);
   });
+
+  // Google Ads dönüşümü: WhatsApp ve telefon bağlantılarına tıklanınca gönder
+  function donusumGonder() {
+    if (!AYAR.donusum || typeof window.gtag !== "function") return;
+    window.gtag("event", "conversion", { send_to: AYAR.donusum, value: 1.0, currency: "TRY" });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("tel:") === 0 || h.indexOf("https://wa.me/") === 0) donusumGonder();
+  }, true);
 
   // Mobil menü
   var dugme = document.getElementById("menuDugme");
@@ -186,6 +200,7 @@ var AYAR = {
     if (v("fNot")) satirlar.push("Not: " + v("fNot"));
     formNot.textContent = "WhatsApp açılıyor… Mesajı gönder tuşuna basmanız yeterli.";
     formNot.style.color = "#16A34A";
+    donusumGonder();
     window.open(waLink(satirlar.join("\n")), "_blank", "noopener");
   });
 
