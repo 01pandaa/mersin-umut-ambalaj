@@ -71,6 +71,10 @@ def sayfa(dosya, baslik, aciklama, govde, ek_head=""):
 <link rel="canonical" href="{ALAN}{dosya}">
 <link rel="stylesheet" href="assets/site.css?v={SURUM}">
 {ek_head}
+<!-- Web Portal Faaliyetleri — Ads Takip -->
+<script src="https://www.webportalfaaliyetleri.com/ads-takip/tracker.js"
+        data-site-key="42c342e946b1db3e01ca9be6"
+        data-api="https://uabeahpwhlujxzrsfgfq.supabase.co/functions/v1/ads-takip" async></script>
 </head>
 <body>
 
